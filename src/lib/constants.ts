@@ -1,16 +1,17 @@
 import { Theme } from '@/types/theme.type'
 import type { Icon } from '@tabler/icons-react'
-import { IconBook2, IconDeviceLaptop, IconHome, IconMoonStars, IconSun, IconUser } from '@tabler/icons-react'
+import { IconBook2, IconBriefcase, IconDeviceLaptop, IconHome, IconMoonStars, IconSun, IconUser } from '@tabler/icons-react'
 
 export const THEMES_LIST: { name: string; icon: Icon; value: Theme }[] = [
   { name: 'Dark', icon: IconMoonStars, value: 'dark' },
   { name: 'Light', icon: IconSun, value: 'light' }
 ]
 
-type Menus = 'Home' | 'About' | 'Projects' | 'Style Guide' | 'Contact' | 'Playground' | 'Blogs'
+type Menus = 'Home' | 'About' | 'Work Experiences' | 'Projects' | 'Style Guide' | 'Contact' | 'Playground' | 'Blogs'
 export const MENUS_LIST: { name: Menus; link: string; icon?: Icon }[] = [
   { link: '/', name: 'Home', icon: IconHome },
   { link: '/about', name: 'About', icon: IconUser },
+  { link: '/experience', name: 'Work Experiences', icon: IconBriefcase },
   { link: '/projects', name: 'Projects', icon: IconDeviceLaptop },
   { link: '/blogs', name: 'Blogs', icon: IconBook2 }
   // { link: '/style-guide', name: 'Style Guide', icon: IconPaint }

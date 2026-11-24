@@ -1,58 +1,106 @@
 'use client'
-import BlurFade from '@/components/magicui/blur-fade'
-import { Tabs } from '@/components/aceternity/tabs'
+import useSWR from 'swr'
+import dayjs from 'dayjs'
+
+import { cn, fetcher, PAYLOAD_API_URL } from '@/lib'
 import { RichText } from '@/components/rich-text'
 import { AsyncState } from '@/components/async-state'
-import { fetcher, PAYLOAD_API_URL, slugify, truncate } from '@/lib'
-import useSWR from 'swr'
 import { FranzWorkExperience } from '@/types/payload.types'
-import dayjs from 'dayjs'
 
 interface Res {
   docs: FranzWorkExperience[]
 }
 
+const endOf = (e: FranzWorkExperience) => (e.untilNow || !e.endDate ? dayjs() : dayjs(e.endDate))
+const range = (e: FranzWorkExperience) => `${dayjs(e.startDate).format('MMM YYYY')} – ${e.untilNow || !e.endDate ? 'Present' : dayjs(e.endDate).format('MMM YYYY')}`
+
+const duration = (start: string, end: dayjs.Dayjs) => {
+  const months = end.diff(dayjs(start), 'month') + 1
+  const y = Math.floor(months / 12)
+  const m = months % 12
+  return [y && `${y} yr${y > 1 ? 's' : ''}`, m && `${m} mo${m > 1 ? 's' : ''}`].filter(Boolean).join(' ')
+}
+
 export const WorkExperience = () => {
-  const {
-    data: workExperience,
-    isLoading,
-    error,
-    mutate,
-    isValidating
-  } = useSWR<Res>(`${PAYLOAD_API_URL}/api/franz-work-experience?depth=1`, fetcher, {
+  const { data, isLoading, error, mutate, isValidating } = useSWR<Res>(`${PAYLOAD_API_URL}/api/franz-work-experience?depth=1`, fetcher, {
     revalidateIfStale: false,
     revalidateOnFocus: false,
     revalidateOnReconnect: false
   })
-  const docs = workExperience?.docs
-
-  const tabClass = 'relative mt-4 h-full w-full overflow-hidden rounded-2xl bg-content-background border p-10 text-foreground'
-  const tabs = (docs ?? []).map(item => ({
-    title: truncate(item.organization),
-    value: `${slugify(item.organization)}-${item.id}`,
-    content: (
-      <div className={tabClass}>
-        <BlurFade inView delay={0.2}>
-          <p className='text-xl font-bold md:text-2xl'>{item.organization}</p>
-          <p className='text-foreground mb-2'>
-            <strong className='font-bold'>{item.position}</strong> | {dayjs(item.startDate).format('MMMM YYYY')} -{' '}
-            {item.untilNow ? 'Present' : dayjs(item.endDate).format('MMMM YYYY')}
-          </p>
-        </BlurFade>
-        <BlurFade inView delay={0.4}>
-          <article className='space-y-3 font-mono'>
-            <RichText content={item.description} />
-          </article>
-        </BlurFade>
-      </div>
-    )
-  }))
+  // Newest first
+  const docs = data?.docs && [...data.docs].sort((a, b) => dayjs(b.startDate).valueOf() - dayjs(a.startDate).valueOf())
 
   return (
-    <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs} onRetry={() => mutate()}>
-      <div className='my-5 flex h-190 w-full flex-col items-start justify-start perspective-[1000px] md:h-124 lg:h-110'>
-        <Tabs activeTabClassName='text-blue-600' tabs={tabs} containerClassName='font-mono' contentClassName='mt-10' />
-      </div>
+    <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs?.length} onRetry={() => mutate()} loader={<ExperienceSkeleton />}>
+      {docs && docs.length > 0 && <Timeline docs={docs} />}
     </AsyncState>
   )
 }
+
+const Timeline = ({ docs }: { docs: FranzWorkExperience[] }) => (
+  <ol className='mt-8'>
+    {docs.map((item, idx) => {
+      const isLast = idx === docs.length - 1
+      return (
+        <li key={item.id} id={`exp-${item.id}`} className='grid scroll-mt-6 grid-cols-[1.5rem_1fr] gap-x-4 md:grid-cols-[12rem_1.5rem_1fr] md:gap-x-6'>
+          {/* Dates: own column on desktop, above the title on mobile */}
+          <div className='text-muted-foreground col-start-2 pt-1 font-mono text-sm md:col-start-1 md:row-start-1 md:text-right'>
+            <p className='text-foreground whitespace-nowrap'>{range(item)}</p>
+            <p className='mt-0.5 text-xs'>{duration(item.startDate, endOf(item))}</p>
+          </div>
+
+          {/* Rail */}
+          <div className='relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2'>
+            {!isLast && <span aria-hidden className='bg-border absolute top-4 bottom-0 w-px' />}
+            <span
+              aria-hidden
+              className={cn(
+                'relative mt-1.5 size-3 rounded-full border-2',
+                idx === 0 ? 'bg-signal border-signal ring-signal/25 ring-4' : 'bg-content-background border-muted-foreground/60'
+              )}
+            />
+          </div>
+
+          <div className={cn('col-start-2 pt-2 md:col-start-3 md:row-start-1 md:pt-0', isLast ? 'pb-2' : 'pb-10')}>
+            <h4 className='text-xl font-bold tracking-tight md:text-2xl'>{item.organization}</h4>
+            <p className='text-muted-foreground mt-1'>
+              <span className='text-foreground font-semibold'>{item.position}</span>
+              {item.location && <span>, {item.location}</span>}
+            </p>
+            {item.description && (
+              <article className='text-muted-foreground mt-4 max-w-3xl space-y-3 leading-relaxed'>
+                <RichText content={item.description} />
+              </article>
+            )}
+          </div>
+        </li>
+      )
+    })}
+  </ol>
+)
+
+// Same shape as the loaded page: two timeline entries
+const ExperienceSkeleton = () => (
+  <div role='status' className='mt-8'>
+    <span className='sr-only'>Loading work history</span>
+    <div aria-hidden className='space-y-10'>
+      {[0, 1].map(i => (
+        <div key={i} className='grid grid-cols-[1.5rem_1fr] gap-x-4 md:grid-cols-[12rem_1.5rem_1fr] md:gap-x-6'>
+          <div className='col-start-2 space-y-1.5 md:col-start-1 md:row-start-1 md:flex md:flex-col md:items-end'>
+            <div className='shimmer h-4 w-36 rounded' />
+            <div className='shimmer h-3 w-16 rounded' />
+          </div>
+          <div className='col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2'>
+            <span className='border-muted-foreground/40 mt-1.5 size-3 rounded-full border-2' />
+          </div>
+          <div className='col-start-2 space-y-3 pt-2 md:col-start-3 md:row-start-1 md:pt-0'>
+            <div className='shimmer h-6 w-60 max-w-full rounded-md' />
+            <div className='shimmer h-4 w-48 rounded' />
+            <div className='shimmer mt-5 h-4 w-full max-w-3xl rounded' />
+            <div className='shimmer h-4 w-5/6 max-w-2xl rounded' />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)

@@ -1,10 +1,10 @@
 'use client'
 import React from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { animate } from 'animejs'
 import { useRouter } from 'next/navigation'
 
 import { useCommandMenuContext } from '@/context/command-menu-context'
-import { useTheme, useHandleOpen } from '@/hooks'
+import { motionMs, useTheme, useHandleOpen, usePresence } from '@/hooks'
 import { MENUS_LIST, THEMES_LIST } from '@/lib'
 
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './ui/command'
@@ -16,8 +16,15 @@ export const CommandMenu = () => {
   const { isOpen: open, setIsOpen: setOpen } = useCommandMenuContext()
 
   const { isOpen, setIsOpen, ref } = useHandleOpen<HTMLDivElement>(open)
-  const { setSelectedTheme, selectedTheme } = useTheme()
+  const { switchTheme, selectedTheme } = useTheme()
   const listRef = React.useRef<HTMLDivElement | null>(null)
+  const backdropRef = React.useRef<HTMLDivElement>(null)
+  const mounted = usePresence(open && isOpen, show =>
+    Promise.all([
+      animate(backdropRef.current!, { opacity: show ? [0, 1] : 0, duration: motionMs(300), ease: 'outQuad' }),
+      animate(ref.current!, { scale: show ? [0, 1] : 0, duration: motionMs(300), ease: show ? 'outBack(1.2)' : 'inQuad' })
+    ])
+  )
 
   React.useEffect(() => setOpen(isOpen), [isOpen])
   React.useEffect(() => {
@@ -42,48 +49,57 @@ export const CommandMenu = () => {
 
   return (
     <>
-      <AnimatePresence initial={false}>
-        {open && isOpen ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            key='box'
-            className='text-foreground fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-xs'
-          >
-            <div className='flex h-full items-center justify-center'>
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0 }}
-                transition={{
-                  duration: 0.3,
-                  scale: { visualDuration: 0.3 }
-                }}
-                ref={ref}
-                className='border-foreground bg-content-background w-lg rounded-md border py-2'
-              >
-                <Command label='Command Menu' loop shouldFilter>
-                  <div className='flex items-center justify-between border-b'>
-                    <div className='flex items-center justify-center gap-x-2 px-4 pb-2'>
-                      <IconSearch size='15' />
-                      <CommandInput placeholder='Search...' />
-                    </div>
+      {mounted && (
+        <div ref={backdropRef} style={{ opacity: 0 }} className='text-foreground bg-background/40 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
+          <div className='flex h-full items-center justify-center'>
+            <div
+              ref={ref}
+              style={{ transform: 'scale(0)' }}
+              className='bg-content-background w-lg max-w-[calc(100vw-2rem)] rounded-xl border py-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)]'
+            >
+              <Command label='Command Menu' loop shouldFilter>
+                <div className='flex items-center justify-between border-b'>
+                  <div className='flex items-center justify-center gap-x-2 px-4 pb-2'>
+                    <IconSearch size='15' />
+                    <CommandInput placeholder='Search...' />
                   </div>
+                </div>
 
-                  {/* Content */}
-                  <CommandList ref={listRef}>
-                    <CommandEmpty>No results found.</CommandEmpty>
-                    <CommandGroup heading='Menus'>
-                      {MENUS_LIST.map(e => {
+                {/* Content */}
+                <CommandList ref={listRef}>
+                  <CommandEmpty>No results found.</CommandEmpty>
+                  <CommandGroup heading='Menus'>
+                    {MENUS_LIST.map(e => {
+                      const Icon = e.icon
+                      return (
+                        <CommandItem
+                          key={e.link}
+                          value={e.name}
+                          onSelect={() => {
+                            push(e.link)
+                            setOpen(false)
+                          }}
+                        >
+                          <div className='flex items-center gap-2 px-2 py-1'>
+                            {Icon && <Icon />}
+                            <p className='text-sm'>{e.name}</p>
+                          </div>
+                        </CommandItem>
+                      )
+                    })}
+                  </CommandGroup>
+
+                  <CommandGroup heading='Themes'>
+                    {THEMES_LIST.map(e => {
+                      if (e.value !== selectedTheme) {
                         const Icon = e.icon
                         return (
                           <CommandItem
-                            key={e.link}
-                            value={e.name}
+                            key={e.value}
+                            value={e.value}
                             onSelect={() => {
-                              push(e.link)
                               setOpen(false)
+                              switchTheme(e.value)
                             }}
                           >
                             <div className='flex items-center gap-2 px-2 py-1'>
@@ -92,38 +108,15 @@ export const CommandMenu = () => {
                             </div>
                           </CommandItem>
                         )
-                      })}
-                    </CommandGroup>
-
-                    <CommandGroup heading='Themes'>
-                      {THEMES_LIST.map(e => {
-                        if (e.value !== selectedTheme) {
-                          const Icon = e.icon
-                          return (
-                            <CommandItem
-                              key={e.value}
-                              value={e.value}
-                              onSelect={() => {
-                                setSelectedTheme(e.value)
-                                setOpen(false)
-                              }}
-                            >
-                              <div className='flex items-center gap-2 px-2 py-1'>
-                                {Icon && <Icon />}
-                                <p className='text-sm'>{e.name}</p>
-                              </div>
-                            </CommandItem>
-                          )
-                        }
-                      })}
-                    </CommandGroup>
-                  </CommandList>
-                </Command>
-              </motion.div>
+                      }
+                    })}
+                  </CommandGroup>
+                </CommandList>
+              </Command>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   )
 }

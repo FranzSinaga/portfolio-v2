@@ -1,7 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect } from 'react'
-import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
+import React from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -11,44 +10,28 @@ interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
   gradientOpacity?: number
 }
 
+// Spotlight that follows the pointer: plain CSS variables, no animation library needed
 export function MagicCard({ children, className, gradientSize = 200, gradientColor = '#262626', gradientOpacity = 0.8 }: MagicCardProps) {
-  const mouseX = useMotionValue(-gradientSize)
-  const mouseY = useMotionValue(-gradientSize)
-
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      const { left, top } = e.currentTarget.getBoundingClientRect()
-      mouseX.set(e.clientX - left)
-      mouseY.set(e.clientY - top)
-    },
-    [mouseX, mouseY]
-  )
-
-  const handleMouseLeave = useCallback(() => {
-    mouseX.set(-gradientSize)
-    mouseY.set(-gradientSize)
-  }, [mouseX, mouseY, gradientSize])
-
-  useEffect(() => {
-    mouseX.set(-gradientSize)
-    mouseY.set(-gradientSize)
-  }, [mouseX, mouseY, gradientSize])
+  const off = `${-gradientSize}px`
+  const setPos = (el: HTMLElement, x: string, y: string) => {
+    el.style.setProperty('--mx', x)
+    el.style.setProperty('--my', y)
+  }
 
   return (
     <div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={e => {
+        const { left, top } = e.currentTarget.getBoundingClientRect()
+        setPos(e.currentTarget, `${e.clientX - left}px`, `${e.clientY - top}px`)
+      }}
+      onMouseLeave={e => setPos(e.currentTarget, off, off)}
+      style={{ '--mx': off, '--my': off } as React.CSSProperties}
       className={cn('group relative flex size-full overflow-hidden rounded-xl border bg-neutral-100 text-black dark:bg-neutral-900 dark:text-white', className)}
     >
       <div className='relative z-10 w-full'>{children}</div>
-      <motion.div
-        className='pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100'
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px, ${gradientColor}, transparent 100%)
-          `,
-          opacity: gradientOpacity
-        }}
+      <div
+        className='pointer-events-none absolute -inset-px rounded-xl'
+        style={{ background: `radial-gradient(${gradientSize}px circle at var(--mx) var(--my), ${gradientColor}, transparent 100%)`, opacity: gradientOpacity }}
       />
     </div>
   )

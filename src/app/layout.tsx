@@ -7,6 +7,7 @@ import { IS_LOCAL } from '@/lib/constants'
 import ScreenIndicator from '@/components/screen-indicator'
 import PageWrapper from '@/components/layout/page-wrapper'
 
+import 'lenis/dist/lenis.css'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', axes: ['opsz'] })

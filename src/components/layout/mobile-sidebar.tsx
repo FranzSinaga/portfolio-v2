@@ -1,6 +1,6 @@
 import React from 'react'
-import { useHandleOpen, useTheme } from '@/hooks'
-import { AnimatePresence, motion } from 'motion/react'
+import { animate } from 'animejs'
+import { motionMs, useHandleOpen, usePresence, useTheme } from '@/hooks'
 
 import MenuList from './menu'
 import { IconX } from '@tabler/icons-react'
@@ -16,40 +16,32 @@ export const MobileSidebar = ({ open, onOpenChange }: SidebarProps) => {
   React.useEffect(() => setIsOpen(open), [open])
   React.useEffect(() => onOpenChange(isOpen), [isOpen])
 
-  const { selectedTheme, setSelectedTheme } = useTheme()
+  const { selectedTheme, switchTheme } = useTheme()
+  const backdropRef = React.useRef<HTMLDivElement>(null)
+  const mounted = usePresence(open && isOpen, show =>
+    Promise.all([
+      animate(backdropRef.current!, { opacity: show ? [0, 1] : 0, duration: motionMs(300), ease: 'outQuad' }),
+      animate(ref.current!, { translateX: show ? ['-100%', '0%'] : '-100%', duration: motionMs(300), ease: 'outCubic' })
+    ])
+  )
   return (
     <>
-      <AnimatePresence mode='wait' initial={false}>
-        {open && isOpen ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            key='box'
-            className='fixed top-0 right-0 z-50 h-dvh w-dvw bg-black/70 backdrop-blur-xs'
-          >
-            <div className='flex h-full items-center'>
-              <motion.div
-                initial={{ x: '-100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '-100%' }}
-                transition={{ duration: 0.3 }}
-                ref={ref}
-                className='bg-background max-w-[75dvw] rounded-r-lg py-2 md:max-w-md'
-              >
-                <div className='custom-scrollbar h-dvh w-[75dvw] p-4 md:w-md'>
-                  <div className='relative'>
-                    <div className='absolute right-0 cursor-pointer'>
-                      <IconX size={20} />
-                    </div>
+      {mounted && (
+        <div ref={backdropRef} style={{ opacity: 0 }} className='bg-background/70 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
+          <div className='flex h-full items-center'>
+            <div ref={ref} style={{ transform: 'translateX(-100%)' }} className='bg-background max-w-[75dvw] rounded-r-2xl border-r py-2 font-mono md:max-w-md'>
+              <div className='custom-scrollbar h-dvh w-[75dvw] p-4 md:w-md'>
+                <div className='relative'>
+                  <div className='absolute right-0 cursor-pointer'>
+                    <IconX size={20} />
                   </div>
-                  <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={setSelectedTheme} onClick={() => onOpenChange(false)} />
                 </div>
-              </motion.div>
+                <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} onClick={() => onOpenChange(false)} />
+              </div>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   )
 }

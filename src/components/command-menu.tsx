@@ -48,75 +48,68 @@ export const CommandMenu = () => {
   }, [])
 
   return (
-    <>
-      {mounted && (
-        <div ref={backdropRef} style={{ opacity: 0 }} className='text-foreground bg-background/40 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
-          <div className='flex h-full items-center justify-center'>
-            <div
-              ref={ref}
-              style={{ transform: 'scale(0)' }}
-              className='bg-content-background w-lg max-w-[calc(100vw-2rem)] rounded-xl border py-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)]'
-            >
-              <Command label='Command Menu' loop shouldFilter>
-                <div className='flex items-center justify-between border-b'>
-                  <div className='flex items-center justify-center gap-x-2 px-4 pb-2'>
-                    <IconSearch size='15' />
-                    <CommandInput placeholder='Search...' />
-                  </div>
+    mounted && (
+      <div ref={backdropRef} style={{ opacity: 0 }} className='text-foreground bg-background/40 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
+        <div className='flex h-full items-center justify-center'>
+          <div
+            ref={ref}
+            style={{ transform: 'scale(0)' }}
+            className='bg-content-background w-lg max-w-[calc(100vw-2rem)] rounded-xl border py-2 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)]'
+          >
+            <Command label='Command Menu' loop shouldFilter>
+              <div className='flex items-center justify-between border-b'>
+                <div className='flex items-center justify-center gap-x-2 px-4 pb-2'>
+                  <IconSearch size='15' />
+                  <CommandInput placeholder='Search...' />
                 </div>
+              </div>
 
-                {/* Content */}
-                <CommandList ref={listRef}>
-                  <CommandEmpty>No results found.</CommandEmpty>
-                  <CommandGroup heading='Menus'>
-                    {MENUS_LIST.map(e => {
-                      const Icon = e.icon
-                      return (
-                        <CommandItem
-                          key={e.link}
-                          value={e.name}
-                          onSelect={() => {
-                            push(e.link)
-                            setOpen(false)
-                          }}
-                        >
-                          <div className='flex items-center gap-2 px-2 py-1'>
-                            {Icon && <Icon />}
-                            <p className='text-sm'>{e.name}</p>
-                          </div>
-                        </CommandItem>
-                      )
-                    })}
-                  </CommandGroup>
+              {/* Content */}
+              <CommandList ref={listRef}>
+                <CommandEmpty>No results found.</CommandEmpty>
+                <CommandGroup heading='Menus'>
+                  {MENUS_LIST.map(e => {
+                    const Icon = e.icon
+                    return (
+                      <CommandItem
+                        key={e.link}
+                        value={e.name}
+                        onSelect={() => {
+                          push(e.link)
+                          setOpen(false)
+                        }}
+                      >
+                        <div className='flex items-center gap-2 px-2 py-1'>
+                          {Icon && <Icon />}
+                          <p className='text-sm'>{e.name}</p>
+                        </div>
+                      </CommandItem>
+                    )
+                  })}
+                </CommandGroup>
 
-                  <CommandGroup heading='Themes'>
-                    {THEMES_LIST.map(e => {
-                      if (e.value !== selectedTheme) {
-                        const Icon = e.icon
-                        return (
-                          <CommandItem
-                            key={e.value}
-                            value={e.value}
-                            onSelect={() => {
-                              setOpen(false)
-                              switchTheme(e.value)
-                            }}
-                          >
-                            <div className='flex items-center gap-2 px-2 py-1'>
-                              {Icon && <Icon />}
-                              <p className='text-sm'>{e.name}</p>
-                            </div>
-                          </CommandItem>
-                        )
-                      }
-                    })}
-                  </CommandGroup>
-                </CommandList>
-              </Command>
-            </div>
+                <CommandGroup heading='Themes'>
+                  {THEMES_LIST.filter(e => e.value !== selectedTheme).map(({ value, name, icon: Icon }) => (
+                    <CommandItem
+                      key={value}
+                      value={value}
+                      onSelect={() => {
+                        setOpen(false)
+                        switchTheme(value)
+                      }}
+                    >
+                      <div className='flex items-center gap-2 px-2 py-1'>
+                        <Icon />
+                        <p className='text-sm'>{name}</p>
+                      </div>
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              </CommandList>
+            </Command>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    )
   )
 }

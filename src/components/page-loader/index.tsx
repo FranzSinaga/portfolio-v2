@@ -4,16 +4,9 @@ const PageLoader = () => {
   return (
     /* From Uiverse.io by davidhbt */
     <div className='loader'>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
-      <div className='circle bg-signal'></div>
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} className='circle bg-signal' />
+      ))}
     </div>
   )
 }

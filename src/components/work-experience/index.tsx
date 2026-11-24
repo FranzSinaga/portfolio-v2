@@ -32,52 +32,48 @@ export const WorkExperience = () => {
 
   return (
     <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs?.length} onRetry={() => mutate()} loader={<ExperienceSkeleton />}>
-      {docs && docs.length > 0 && <Timeline docs={docs} />}
+      <ol className='mt-8'>
+        {docs?.map((item, idx, all) => {
+          const isLast = idx === all.length - 1
+          return (
+            <li key={item.id} id={`exp-${item.id}`} className='grid scroll-mt-6 grid-cols-[1.5rem_1fr] gap-x-4 md:grid-cols-[12rem_1.5rem_1fr] md:gap-x-6'>
+              {/* Dates: own column on desktop, above the title on mobile */}
+              <div className='text-muted-foreground col-start-2 pt-1 font-mono text-sm md:col-start-1 md:row-start-1 md:text-right'>
+                <p className='text-foreground whitespace-nowrap'>{range(item)}</p>
+                <p className='mt-0.5 text-xs'>{duration(item.startDate, endOf(item))}</p>
+              </div>
+
+              {/* Rail */}
+              <div className='relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2'>
+                {!isLast && <span aria-hidden className='bg-border absolute top-4 bottom-0 w-px' />}
+                <span
+                  aria-hidden
+                  className={cn(
+                    'relative mt-1.5 size-3 rounded-full border-2',
+                    idx === 0 ? 'bg-signal border-signal ring-signal/25 ring-4' : 'bg-content-background border-muted-foreground/60'
+                  )}
+                />
+              </div>
+
+              <div className={cn('col-start-2 pt-2 md:col-start-3 md:row-start-1 md:pt-0', isLast ? 'pb-2' : 'pb-10')}>
+                <h4 className='text-xl font-bold tracking-tight md:text-2xl'>{item.organization}</h4>
+                <p className='text-muted-foreground mt-1'>
+                  <span className='text-foreground font-semibold'>{item.position}</span>
+                  {item.location && <span>, {item.location}</span>}
+                </p>
+                {item.description && (
+                  <article className='text-muted-foreground mt-4 max-w-3xl space-y-3 leading-relaxed'>
+                    <RichText content={item.description} />
+                  </article>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
     </AsyncState>
   )
 }
-
-const Timeline = ({ docs }: { docs: FranzWorkExperience[] }) => (
-  <ol className='mt-8'>
-    {docs.map((item, idx) => {
-      const isLast = idx === docs.length - 1
-      return (
-        <li key={item.id} id={`exp-${item.id}`} className='grid scroll-mt-6 grid-cols-[1.5rem_1fr] gap-x-4 md:grid-cols-[12rem_1.5rem_1fr] md:gap-x-6'>
-          {/* Dates: own column on desktop, above the title on mobile */}
-          <div className='text-muted-foreground col-start-2 pt-1 font-mono text-sm md:col-start-1 md:row-start-1 md:text-right'>
-            <p className='text-foreground whitespace-nowrap'>{range(item)}</p>
-            <p className='mt-0.5 text-xs'>{duration(item.startDate, endOf(item))}</p>
-          </div>
-
-          {/* Rail */}
-          <div className='relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2'>
-            {!isLast && <span aria-hidden className='bg-border absolute top-4 bottom-0 w-px' />}
-            <span
-              aria-hidden
-              className={cn(
-                'relative mt-1.5 size-3 rounded-full border-2',
-                idx === 0 ? 'bg-signal border-signal ring-signal/25 ring-4' : 'bg-content-background border-muted-foreground/60'
-              )}
-            />
-          </div>
-
-          <div className={cn('col-start-2 pt-2 md:col-start-3 md:row-start-1 md:pt-0', isLast ? 'pb-2' : 'pb-10')}>
-            <h4 className='text-xl font-bold tracking-tight md:text-2xl'>{item.organization}</h4>
-            <p className='text-muted-foreground mt-1'>
-              <span className='text-foreground font-semibold'>{item.position}</span>
-              {item.location && <span>, {item.location}</span>}
-            </p>
-            {item.description && (
-              <article className='text-muted-foreground mt-4 max-w-3xl space-y-3 leading-relaxed'>
-                <RichText content={item.description} />
-              </article>
-            )}
-          </div>
-        </li>
-      )
-    })}
-  </ol>
-)
 
 // Same shape as the loaded page: two timeline entries
 const ExperienceSkeleton = () => (

@@ -260,12 +260,6 @@
   letter-spacing: -0.035em;
   animation: weight-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
 }
-@media (prefers-reduced-motion: reduce) {
-  .name-sweep,
-  .wave {
-    animation: none;
-  }
-}
 
 /* Loading skeletons: turmeric shimmer */
 @keyframes shimmer {
@@ -282,6 +276,8 @@
   animation: shimmer 1.8s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
+  .name-sweep,
+  .wave,
   .shimmer {
     animation: none;
   }

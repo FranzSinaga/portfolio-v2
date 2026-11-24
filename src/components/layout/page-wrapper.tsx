@@ -46,12 +46,7 @@ const PageWrapper = ({
         <div className='mx-auto max-w-412.5 rounded-sm lg:h-dvh lg:overflow-hidden'>
           <div className='flex w-full lg:h-full'>
             {/* MOBILE SIDEBAR */}
-            <MobileSidebar
-              open={isOpenSheet}
-              onOpenChange={e => {
-                setIsOpenSheet(e)
-              }}
-            />
+            <MobileSidebar open={isOpenSheet} onOpenChange={setIsOpenSheet} />
             {/* END MOBILE SIDEBAR */}
             {/* DESKTOP SIDEBAR MENU */}
             <aside id='desktop-sidebar' className='bg-background hidden w-[20dvw] p-5 font-mono lg:block'>

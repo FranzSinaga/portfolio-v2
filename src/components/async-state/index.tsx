@@ -8,19 +8,12 @@ interface Props {
   error: boolean
   onRetry: () => void
   children: React.ReactNode
-  /** Skeleton shaped like the loaded content; falls back to a generic block */
-  loader?: React.ReactNode
+  /** Skeleton shaped like the loaded content */
+  loader: React.ReactNode
 }
 
 export const AsyncState = ({ isLoading, error, onRetry, children, loader }: Props) => {
-  if (isLoading)
-    return (
-      loader ?? (
-        <div className='bg-muted text-muted-foreground inset-0 flex w-full animate-pulse items-center justify-center rounded-2xl py-18 font-mono text-sm motion-reduce:animate-none'>
-          <p>Loading…</p>
-        </div>
-      )
-    )
+  if (isLoading) return loader
 
   if (error)
     return (

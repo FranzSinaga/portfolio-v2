@@ -25,23 +25,21 @@ export const MobileSidebar = ({ open, onOpenChange }: SidebarProps) => {
     ])
   )
   return (
-    <>
-      {mounted && (
-        <div ref={backdropRef} style={{ opacity: 0 }} className='bg-background/70 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
-          <div className='flex h-full items-center'>
-            <div ref={ref} style={{ transform: 'translateX(-100%)' }} className='bg-background max-w-[75dvw] rounded-r-2xl border-r py-2 font-mono md:max-w-md'>
-              <div className='custom-scrollbar h-dvh w-[75dvw] p-4 md:w-md'>
-                <div className='relative'>
-                  <div className='absolute right-0 cursor-pointer'>
-                    <IconX size={20} />
-                  </div>
+    mounted && (
+      <div ref={backdropRef} style={{ opacity: 0 }} className='bg-background/70 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
+        <div className='flex h-full items-center'>
+          <div ref={ref} style={{ transform: 'translateX(-100%)' }} className='bg-background max-w-[75dvw] rounded-r-2xl border-r py-2 font-mono md:max-w-md'>
+            <div className='custom-scrollbar h-dvh w-[75dvw] p-4 md:w-md'>
+              <div className='relative'>
+                <div className='absolute right-0 cursor-pointer'>
+                  <IconX size={20} />
                 </div>
-                <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} onClick={() => onOpenChange(false)} />
               </div>
+              <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} onClick={() => onOpenChange(false)} />
             </div>
           </div>
         </div>
-      )}
-    </>
+      </div>
+    )
   )
 }

@@ -8,15 +8,11 @@ import { motionMs } from '@/hooks'
 interface BlurFadeProps {
   children: React.ReactNode
   className?: string
-  duration?: number
   delay?: number
-  yOffset?: number
   inView?: boolean
-  inViewMargin?: string
-  blur?: string
 }
 
-export default function BlurFade({ children, className, duration = 0.4, delay = 0, yOffset = 6, inView = false, inViewMargin = '-50px', blur = '6px' }: BlurFadeProps) {
+export default function BlurFade({ children, className, delay = 0, inView = false }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -25,10 +21,10 @@ export default function BlurFade({ children, className, duration = 0.4, delay = 
     const play = () =>
       animate(el, {
         opacity: [0, 1],
-        filter: [`blur(${blur})`, 'blur(0px)'],
-        translateY: [yOffset, -yOffset],
+        filter: ['blur(6px)', 'blur(0px)'],
+        translateY: [6, -6],
         delay: motionMs((0.04 + delay) * 1000),
-        duration: motionMs(duration * 1000),
+        duration: motionMs(400),
         ease: 'outQuad'
       })
     if (!inView) {
@@ -41,7 +37,7 @@ export default function BlurFade({ children, className, duration = 0.4, delay = 
         play()
         io.disconnect()
       },
-      { rootMargin: inViewMargin }
+      { rootMargin: '-50px' }
     )
     io.observe(el)
     return () => io.disconnect()
@@ -49,7 +45,7 @@ export default function BlurFade({ children, className, duration = 0.4, delay = 
   }, [])
 
   return (
-    <div ref={ref} className={className} style={{ opacity: 0, filter: `blur(${blur})`, transform: `translateY(${yOffset}px)` }}>
+    <div ref={ref} className={className} style={{ opacity: 0, filter: 'blur(6px)', transform: 'translateY(6px)' }}>
       {children}
     </div>
   )

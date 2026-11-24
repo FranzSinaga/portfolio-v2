@@ -1,6 +1,3 @@
-import { cn } from '@/lib'
-
-import GridPattern from '@/components/magicui/animated-grid-pattern'
 import BlurFade from '@/components/magicui/blur-fade'
 import SocialList from '@/components/social'
 
@@ -11,31 +8,31 @@ export const metadata = {
 const Home = () => {
   return (
     <div className='relative flex h-dvh flex-col items-center justify-center overflow-hidden lg:h-full'>
-      <div className='flex flex-col space-y-2 text-black dark:text-white'>
+      <div
+        aria-hidden
+        className='pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.14)_1px,transparent_1px)] mask-[radial-gradient(520px_circle_at_center,white,transparent)] bg-size-[22px_22px]'
+      />
+      <div className='text-foreground relative flex flex-col'>
         <BlurFade inView>
-          <p className='ml-1 text-xl'>
-            Hello There <span className='wave'>👋</span>, I am
+          <p className='text-muted-foreground ml-1 text-lg md:text-xl'>
+            Hello there <span className='wave'>👋</span>, I&apos;m
           </p>
         </BlurFade>
-        <BlurFade inView delay={0.2}>
-          <h2 className='text-4xl font-bold lg:text-7xl'>Franz Sinaga</h2>
+        <h1 className='name-sweep mt-2 text-[clamp(3.5rem,11vw,9.5rem)] leading-[0.86]'>
+          Franz
+          <br />
+          Sinaga
+        </h1>
+        <BlurFade inView delay={1.1}>
+          <p className='mt-6 ml-1 max-w-md text-lg leading-snug md:text-xl'>
+            <span className='font-semibold'>Frontend Engineer</span>{' '}
+            <span className='text-muted-foreground'>in Indonesia, building enterprise web apps with React, Vue and TypeScript.</span>
+          </p>
         </BlurFade>
-        <BlurFade inView delay={0.4}>
-          <h2 className='ml-1 font-bold'>Frontend Engineer</h2>
-        </BlurFade>
-
-        <BlurFade inView delay={0.6}>
+        <BlurFade inView delay={1.25} className='mt-8 ml-1'>
           <SocialList />
         </BlurFade>
       </div>
-
-      <GridPattern
-        numSquares={80}
-        maxOpacity={0.4}
-        duration={1}
-        // repeatDelay={1}
-        className={cn('mask-[radial-gradient(450px_circle_at_center,white,transparent)]', 'inset-x-0 inset-y-[-50%] h-[200%] w-full skew-y-0')}
-      />
     </div>
   )
 }

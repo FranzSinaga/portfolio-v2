@@ -37,7 +37,11 @@ export const formatText = ({ format, text, isLink, linkFields, index }: formatTe
   if (isLink)
     return (
       <span key={index}>
-        <a href={linkFields?.url} target={linkFields?.newTab ? '_blank' : '_self'} className='text-sm text-blue-400 hover:underline'>
+        <a
+          href={linkFields?.url}
+          target={linkFields?.newTab ? '_blank' : '_self'}
+          className='text-signal-ink text-[length:inherit] underline decoration-1 underline-offset-4 hover:decoration-2'
+        >
           {text}
         </a>
       </span>
@@ -45,7 +49,7 @@ export const formatText = ({ format, text, isLink, linkFields, index }: formatTe
 
   if (isCode)
     return (
-      <code className='rounded bg-slate-700 p-0.5 text-white' key={index}>
+      <code className='bg-muted rounded border px-1 py-0.5 font-mono text-[0.85em]' key={index}>
         {text}
       </code>
     )

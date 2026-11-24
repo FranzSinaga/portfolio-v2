@@ -1,6 +1,6 @@
 'use client'
 import useSWR from 'swr'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { fetcher, PAYLOAD_API_URL, truncate } from '@/lib'
 
 import BlurFade from '../magicui/blur-fade'
@@ -24,7 +24,6 @@ const query = new URLSearchParams({
 })
 
 export const GetBlogs = () => {
-  const { push } = useRouter()
   const {
     data: posts,
     isLoading,
@@ -39,33 +38,43 @@ export const GetBlogs = () => {
   const docs = posts?.docs
 
   return (
-    <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs} onRetry={() => mutate()}>
-      <div className='mt-5 space-y-2'>
-        {docs ? (
+    <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs} onRetry={() => mutate()} loader={<BlogListSkeleton />}>
+      <ul className='mt-6 border-t'>
+        {docs?.length ? (
           docs.map((item, key) => (
-            <BlurFade key={key} delay={0.25 + key * 0.05} inView>
-              <li
-                key={item.id}
-                onClick={() => push(`/blogs/${item.slug}`)}
-                className='hover:bg-accent bg-background flex cursor-pointer items-start justify-between rounded-lg p-3 transition-all hover:px-4'
-              >
-                <div className='ml-2 w-full'>
+            <li key={item.id} className='border-b'>
+              <BlurFade delay={0.25 + key * 0.05} inView>
+                <Link href={`/blogs/${item.slug}`} className='group block py-5 text-base'>
                   <div className='flex w-full items-center justify-between gap-x-2'>
-                    <p className='font-medium'>{item.title}</p>
+                    <p className='group-hover:text-signal-ink text-xl font-semibold tracking-tight transition-colors'>{item.title}</p>
                     {/* <p className='mt-0.5 flex items-center gap-x-1 text-xs'>
                     <IconCalendar size={15} />
                     {dayjs(item.updatedAt).format('DD MMMM YYYY, HH:mm')}
                   </p> */}
                   </div>
-                  {item.excerpt && <p className='text-muted-foreground mt-2 text-sm'>{truncate(item.excerpt, 210)}</p>}
-                </div>
-              </li>
-            </BlurFade>
+                  {item.excerpt && <p className='text-muted-foreground mt-1.5 text-sm leading-relaxed'>{truncate(item.excerpt, 210)}</p>}
+                </Link>
+              </BlurFade>
+            </li>
           ))
         ) : (
-          <p>No Post</p>
+          <p className='text-muted-foreground py-5'>No posts published yet.</p>
         )}
-      </div>
+      </ul>
     </AsyncState>
   )
 }
+
+// Same shape as the list: title + two excerpt lines per row
+const BlogListSkeleton = () => (
+  <div role='status' className='mt-6 border-t'>
+    <span className='sr-only'>Loading posts</span>
+    {[70, 45, 58].map((titleWidth, i) => (
+      <div key={i} aria-hidden className='border-b py-5'>
+        <div className='shimmer h-6 rounded-md' style={{ width: `${titleWidth}%` }} />
+        <div className='shimmer mt-3 h-3.5 w-full rounded' />
+        <div className='shimmer mt-2 h-3.5 w-4/5 rounded' />
+      </div>
+    ))}
+  </div>
+)

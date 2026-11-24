@@ -9,8 +9,8 @@ export default async function BlogPage() {
     <div className='mx-auto max-w-[1200px]'>
       <div className='mx-auto max-w-4xl px-4 py-8'>
         <div className='mb-3'>
-          <h3 className='font-mono font-bold'>Blogs</h3>
-          <p>{"This is where I share everything I'm learning."}</p>
+          <h3 className='font-bold'>Blogs</h3>
+          <p className='text-muted-foreground mt-1'>{"This is where I share everything I'm learning."}</p>
         </div>
         <GetBlogs />
       </div>

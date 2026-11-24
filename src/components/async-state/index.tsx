@@ -3,23 +3,34 @@ import { IconInfoCircle } from '@tabler/icons-react'
 
 import { Button } from '../ui/button'
 
-export const AsyncState = ({ isLoading, error, onRetry, children }: { isLoading: boolean; error: boolean; onRetry: () => void; children: React.ReactNode }) => {
+interface Props {
+  isLoading: boolean
+  error: boolean
+  onRetry: () => void
+  children: React.ReactNode
+  /** Skeleton shaped like the loaded content; falls back to a generic block */
+  loader?: React.ReactNode
+}
+
+export const AsyncState = ({ isLoading, error, onRetry, children, loader }: Props) => {
   if (isLoading)
     return (
-      <div className='bg-foreground/30 inset-0 flex w-full animate-pulse items-center justify-center rounded py-18'>
-        <p>Loading...</p>
-      </div>
+      loader ?? (
+        <div className='bg-muted text-muted-foreground inset-0 flex w-full animate-pulse items-center justify-center rounded-2xl py-18 font-mono text-sm motion-reduce:animate-none'>
+          <p>Loading…</p>
+        </div>
+      )
     )
 
   if (error)
     return (
-      <div className='bg-accent flex justify-between rounded-sm p-2 drop-shadow-sm'>
+      <div className='bg-muted flex items-center justify-between rounded-xl border p-3'>
         <div className='flex items-center gap-x-2'>
-          <IconInfoCircle size={18} />
-          <p className='text-destructive-foreground font-mono'>Something wrong unexpected</p>
+          <IconInfoCircle size={18} className='text-signal-ink' />
+          <p className='text-foreground text-sm'>This section couldn&apos;t load. Check your connection and try again.</p>
         </div>
         <Button variant={'default'} size={'sm'} onClick={onRetry}>
-          Reload
+          Try again
         </Button>
       </div>
     )

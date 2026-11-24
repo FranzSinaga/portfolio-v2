@@ -4,16 +4,16 @@ const PageLoader = () => {
   return (
     /* From Uiverse.io by davidhbt */
     <div className='loader'>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
-      <div className='circle bg-foreground'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
+      <div className='circle bg-signal'></div>
     </div>
   )
 }

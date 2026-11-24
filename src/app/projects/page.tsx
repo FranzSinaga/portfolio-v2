@@ -43,14 +43,19 @@ const ProjectsPage = () => {
   return (
     <div className='mx-auto mt-5 max-w-300'>
       <BlurFade inView>
-        <div className='flex justify-between'>
-          <h3 className='font-mono font-bold'>{'Projects'}</h3>
-          <a href='https://github.com/FranzSinaga' target='_BLANK' className='hover:bg-accent flex w-max items-center gap-x-2 rounded-full border px-2 py-0.5'>
+        <div className='flex items-end justify-between gap-4'>
+          <h3 className='font-bold'>Projects</h3>
+          <a
+            href='https://github.com/FranzSinaga'
+            target='_BLANK'
+            rel='noopener noreferrer'
+            className='text-muted-foreground hover:text-foreground hover:border-signal flex w-max items-center gap-x-2 rounded-full border px-3 py-1 transition-colors'
+          >
             See more in github <IconArrowRight name='ArrowRight' size={14} />
           </a>
         </div>
       </BlurFade>
-      <div className='mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3'>
+      <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
         {projectList.map((e, idx) => (
           <BlurFade key={idx} delay={0.25 + idx * 0.05} inView>
             <div className='w-full lg:h-full'>

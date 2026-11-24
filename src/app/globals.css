@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 
   --color-border: hsl(var(--border));
@@ -14,6 +14,8 @@
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-content-background: hsl(var(--content-background));
+  --color-signal: hsl(var(--signal));
+  --color-signal-ink: hsl(var(--signal-ink));
 
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
@@ -118,75 +120,80 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: hsl(var(--border));
   }
 }
 
 @layer base {
+  /* Light: sage & turmeric; dark: neutral near-black & turmeric. Turmeric (--signal) is the only accent: active nav, links, focus, status. */
   :root {
-    --content-background: 0, 0%, 100%;
+    --content-background: 90 19% 96%; /* #F6F8F4 panel */
+    --background: 144 14% 87%; /* #D9E3DD sage paper shell */
+    --foreground: 163 40% 10%; /* #10251F ink */
 
-    --background: 220, 13.04%, 90.98%;
-    --foreground: 222.2 84% 4.9%;
+    --signal: 39 88% 59%; /* #F2B33D turmeric fill */
+    --signal-ink: 39 100% 28%; /* #8F5C00 turmeric as text on light */
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 163 40% 10%;
+    --primary-foreground: 90 19% 96%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 130 15% 92%;
+    --secondary-foreground: 163 40% 10%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 130 15% 92%;
+    --muted-foreground: 157 13% 36%; /* #4F675E */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 130 15% 90%;
+    --accent-foreground: 163 40% 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 70% 45%;
+    --destructive-foreground: 90 19% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 90 19% 96%;
+    --card-foreground: 163 40% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 90 19% 96%;
+    --popover-foreground: 163 40% 10%;
 
-    --border: 0 0% 0%;
-    --input: 0 0% 0%;
-    --ring: 222.2 84% 4.9%;
+    --border: 147 12% 77%; /* #BCCBC3 hairline */
+    --input: 147 12% 77%;
+    --ring: 39 100% 28%;
 
     --radius: 10px;
   }
 
   .dark {
-    --content-background: 0, 0%, 9%;
+    --content-background: 240 4% 9%; /* #161618 panel */
+    --background: 240 6% 6%; /* #0E0E10 shell */
+    --foreground: 0 0% 93%; /* #EDEDED */
 
-    --background: 0, 0%, 0%;
-    --foreground: 210 40% 98%;
+    --signal: 39 88% 59%;
+    --signal-ink: 39 88% 59%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 0 0% 93%;
+    --primary-foreground: 240 6% 6%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 240 4% 13%;
+    --secondary-foreground: 0 0% 93%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 240 4% 13%; /* #202023 */
+    --muted-foreground: 240 3% 62%; /* #9B9BA1 */
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 240 4% 15%;
+    --accent-foreground: 0 0% 93%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 70% 60%;
+    --destructive-foreground: 240 6% 6%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 240 4% 9%;
+    --card-foreground: 0 0% 93%;
 
-    --popover: 0, 0%, 9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 240 4% 9%;
+    --popover-foreground: 0 0% 93%;
 
-    --border: 0 100% 100%;
-    --input: 0 0% 96%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 240 5% 17%; /* #2A2A2E hairline */
+    --input: 240 5% 17%;
+    --ring: 39 88% 59%;
   }
 }
 
@@ -195,7 +202,21 @@
     @apply border-border;
   }
   body {
-    @apply bg-background font-sans;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: hsl(var(--signal));
+    color: hsl(240 6% 6%);
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-balance;
   }
   h1 {
     @apply text-4xl md:text-6xl;
@@ -223,6 +244,56 @@
   animation: wave 2s infinite;
 }
 
+/* Home name: one weight sweep on first paint (Bricolage wght axis 200-800) */
+@keyframes weight-in {
+  from {
+    font-weight: 200;
+    letter-spacing: 0.02em;
+  }
+  to {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+}
+.name-sweep {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  animation: weight-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-sweep,
+  .wave {
+    animation: none;
+  }
+}
+
+/* Loading skeletons: turmeric shimmer */
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, hsl(var(--muted)) 30%, hsl(var(--signal) / 0.28) 50%, hsl(var(--muted)) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* Theme switch: the new theme is revealed by a JS-driven circular clip (see switchTheme in use-theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
@@ -233,20 +304,9 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--accent-foreground));
+  background-color: hsl(var(--border));
   border-radius: 20px;
   border: 0px solid transparent;
-}
-
-/* Aceternity Tabs */
-.no-visible-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.no-visible-scrollbar::-webkit-scrollbar {
-  display: none;
 }
 
 .blur {

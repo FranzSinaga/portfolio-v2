@@ -5,6 +5,12 @@ import BlurFade from '@/components/magicui/blur-fade'
 import { useTheme } from '@/hooks'
 import SocialList from '@/components/social'
 
+// Empty -> turmeric, matching the site tokens
+const CALENDAR_THEME = {
+  light: ['#E2EAE4', '#F5DDA6', '#EFC46B', '#D99A22', '#8F5C00'],
+  dark: ['#202023', '#4A3E22', '#7D6428', '#BE902F', '#F2B33D']
+}
+
 export const Footer = () => {
   const { selectedTheme } = useTheme()
   return (
@@ -16,18 +22,19 @@ export const Footer = () => {
           showWeekdayLabels={true}
           showTotalCount={false}
           colorScheme={selectedTheme === 'dark' ? 'dark' : 'light'}
+          theme={CALENDAR_THEME}
           blockMargin={4}
           blockSize={typeof window !== 'undefined' && window.innerWidth < 640 ? 8 : 12}
           fontSize={12}
         />
       </BlurFade>
       <BlurFade inView delay={0.4}>
-        <h1 className='font-bold'>Get to know me!</h1>
+        <h2 className='text-4xl font-extrabold md:text-6xl'>Get to know me!</h2>
       </BlurFade>
       <BlurFade inView delay={0.6}>
-        <h4 className='font-semibold'>Whether you have a question or just want to say hi, I’ll try my best to get back to you!</h4>
+        <h4 className='text-muted-foreground mx-auto max-w-xl font-normal'>Whether you have a question or just want to say hi, I’ll try my best to get back to you!</h4>
       </BlurFade>
-      <BlurFade inView delay={0.8}>
+      <BlurFade inView delay={0.8} className='mt-6 md:mt-0'>
         <SocialList />
       </BlurFade>
     </div>

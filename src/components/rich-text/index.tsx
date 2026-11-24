@@ -40,8 +40,8 @@ export const RichText = ({ content }: { content?: RichTextContent | null }) => {
             {e.type === 'quote' && (
               <>
                 {e.children?.map((text, key) => (
-                  <p key={key} className='my-2 border-l-4 border-gray-700/80 py-1 pl-1'>
-                    <span className='mx-2 inline-block font-serif font-medium italic'>{text.text}</span>
+                  <p key={key} className='border-signal my-4 border-l-2 py-1 pl-2'>
+                    <span className='mx-2 inline-block text-xl italic'>{text.text}</span>
                   </p>
                 ))}
               </>
@@ -102,10 +102,10 @@ const CodeBlockComponents = ({ name, code, language, showLineNumbers }: { name: 
   }
 
   return (
-    <div className='border p-2'>
+    <div className='my-4 overflow-hidden rounded-xl border bg-[#161618] p-2 font-mono text-sm'>
       <div className='flex items-center justify-between'>
-        <p className='text-muted-foreground text-xs'>{name}</p>
-        <Button onClick={handleCopy} size='xs' variant={'ghost'}>
+        <p className='px-2 text-xs text-[#9B9BA1]'>{name}</p>
+        <Button onClick={handleCopy} size='xs' variant={'ghost'} className='text-[#EDEDED] hover:bg-white/10 hover:text-[#EDEDED]'>
           <span className='flex gap-x-1'>
             {copyStatus === 'Copy' ? <IconCopy size={6} /> : <IconCopyCheck size={6} />}
             {copyStatus}

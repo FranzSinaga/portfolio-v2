@@ -1,33 +1,28 @@
 'use client'
 import Image from 'next/image'
-import { useReadLocalStorage } from 'usehooks-ts'
 
 import { MagicCard } from '@/components/magicui/magic-card'
-
-import { Theme } from '@/types/theme.type'
 
 interface ProjectCardProps {
   data: { image: string; description: string; title: string; stacks: string[] }
 }
 
 export const ProjectCard = ({ data }: ProjectCardProps) => {
-  const theme = useReadLocalStorage<Theme>('theme')
-
   return (
-    <MagicCard className={'border-foreground cursor-pointer border p-4 shadow-2xl'} gradientColor={theme === 'dark' ? '#293E6F' : 'lightgray'}>
-      <div className='space-y-1'>
-        <div className='relative aspect-7/3 rounded-md border border-dotted'>
-          <Image src={data.image} fill objectFit='cover' objectPosition='top' className='rounded-md' loading='lazy' alt={data.title} />
+    <MagicCard className='bg-card text-card-foreground dark:bg-card dark:text-card-foreground rounded-2xl border p-3' gradientColor='hsl(39 88% 59% / 0.16)' gradientSize={260}>
+      <div className='space-y-2'>
+        <div className='bg-muted relative mb-3 aspect-7/3 overflow-hidden rounded-xl border'>
+          <Image src={data.image} fill sizes='(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' className='object-cover object-top' loading='lazy' alt={data.title} />
         </div>
-        <h4 className='font-bold'>{data.title}</h4>
-        <div className='flex flex-wrap gap-x-2'>
+        <h4 className='px-1 font-bold'>{data.title}</h4>
+        <div className='flex flex-wrap gap-1.5 px-1'>
           {data.stacks.map((stack, index) => (
-            <p className='text-xxs rounded-full bg-gray-300 px-2 py-0.5 font-mono dark:bg-gray-500' key={index}>
+            <p className='bg-muted text-muted-foreground rounded-full border px-2 py-0.5 font-mono text-[11px]' key={index}>
               {stack}
             </p>
           ))}
         </div>
-        <p className='text-sm font-light'>{data.description}</p>
+        <p className='text-muted-foreground px-1 pb-1 text-sm leading-relaxed'>{data.description}</p>
       </div>
     </MagicCard>
   )

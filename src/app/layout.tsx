@@ -1,5 +1,5 @@
 import React from 'react'
-import { GeistSans } from 'geist/font/sans'
+import { Bricolage_Grotesque } from 'next/font/google'
 import { GeistMono } from 'geist/font/mono'
 
 import { IS_LOCAL } from '@/lib/constants'
@@ -8,6 +8,8 @@ import ScreenIndicator from '@/components/screen-indicator'
 import PageWrapper from '@/components/layout/page-wrapper'
 
 import './globals.css'
+
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', axes: ['opsz'] })
 
 export const metadata = {
   title: 'Franz',
@@ -21,7 +23,7 @@ const RootLayout = ({
   children: React.ReactNode
 }>) => {
   return (
-    <html lang='en' className={`${GeistSans.variable} ${GeistMono.variable} `}>
+    <html lang='en' className={`${bricolage.variable} ${GeistMono.variable}`}>
       <body>
         <PageWrapper>{children}</PageWrapper>
         {IS_LOCAL && <ScreenIndicator />}

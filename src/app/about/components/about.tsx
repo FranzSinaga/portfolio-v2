@@ -3,10 +3,10 @@ import SocialList from '@/components/social'
 
 export const AboutMe = () => {
   return (
-    <div className='text-foreground space-y-4 rounded-lg border px-5 py-10 md:p-10'>
+    <div className='text-foreground space-y-8 rounded-2xl border px-5 py-10 md:p-10'>
       <h1 className='hidden'>About</h1>
       <BlurFade inView delay={0.2}>
-        <p className='leading-relaxed tracking-wide'>
+        <p className='text-lg leading-relaxed'>
           I am a <span className='font-bold'>Frontend Engineer</span> based in Indonesia with over 5 years of experience building scalable, high-performance web applications.
           Experienced in developing modern applications using <span className='font-bold'>React, Vue.js, and TypeScript</span>, with a strong focus on clean architecture,
           maintainability, and user experience.

@@ -11,7 +11,7 @@ export default defineConfig([
   prettier,
   {
     // eslint-plugin-react's version 'detect' calls context.getFilename(), which ESLint 10 removed.
-    settings: { react: { version: '19.0' } },
+    settings: { react: { version: '19.3' } },
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'off',

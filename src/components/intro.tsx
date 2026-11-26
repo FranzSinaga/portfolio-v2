@@ -11,7 +11,7 @@ interface IntroProps {
 
 /**
  * First-visit intro, one sequence (~2s):
- * the turmeric underscore blinks like a cursor, "franz" rises in, the underscore
+ * the accent underscore blinks like a cursor, "franz" rises in, the underscore
  * stretches into a line across the screen, then the whole panel lifts to reveal the site.
  */
 export const Intro = ({ onReveal, onDone }: IntroProps) => {

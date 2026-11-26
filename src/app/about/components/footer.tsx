@@ -5,10 +5,10 @@ import BlurFade from '@/components/magicui/blur-fade'
 import { useTheme } from '@/hooks'
 import SocialList from '@/components/social'
 
-// Empty -> turmeric, matching the site tokens
+// Empty -> coral accent, matching the site tokens
 const CALENDAR_THEME = {
-  light: ['#E2EAE4', '#F5DDA6', '#EFC46B', '#D99A22', '#8F5C00'],
-  dark: ['#202023', '#4A3E22', '#7D6428', '#BE902F', '#F2B33D']
+  light: ['#E2EAE4', '#F9D3C9', '#F4A893', '#EE7B5F', '#A3402A'],
+  dark: ['#202023', '#4A2A22', '#7D3F2F', '#BE5A42', '#EE7B5F']
 }
 
 export const Footer = () => {

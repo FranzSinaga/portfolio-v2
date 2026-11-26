@@ -125,14 +125,14 @@
 }
 
 @layer base {
-  /* Light: sage & turmeric; dark: neutral near-black & turmeric. Turmeric (--signal) is the only accent: active nav, links, focus, status. */
+  /* Light: sage & coral; dark: neutral near-black & coral. Coral (--signal) is the only accent: active nav, links, focus, status. */
   :root {
     --content-background: 90 19% 96%; /* #F6F8F4 panel */
     --background: 144 14% 87%; /* #D9E3DD sage paper shell */
     --foreground: 163 40% 10%; /* #10251F ink */
 
-    --signal: 39 88% 59%; /* #F2B33D turmeric fill */
-    --signal-ink: 39 100% 28%; /* #8F5C00 turmeric as text on light */
+    --signal: 12 81% 65%; /* #EE7B5F coral fill */
+    --signal-ink: 11 59% 40%; /* #A3402A terracotta as text on light */
 
     --primary: 163 40% 10%;
     --primary-foreground: 90 19% 96%;
@@ -157,7 +157,7 @@
 
     --border: 147 12% 77%; /* #BCCBC3 hairline */
     --input: 147 12% 77%;
-    --ring: 39 100% 28%;
+    --ring: 11 59% 40%;
 
     --radius: 10px;
   }
@@ -167,8 +167,8 @@
     --background: 240 6% 6%; /* #0E0E10 shell */
     --foreground: 0 0% 93%; /* #EDEDED */
 
-    --signal: 39 88% 59%;
-    --signal-ink: 39 88% 59%;
+    --signal: 12 81% 65%;
+    --signal-ink: 12 81% 65%;
 
     --primary: 0 0% 93%;
     --primary-foreground: 240 6% 6%;
@@ -193,7 +193,7 @@
 
     --border: 240 5% 17%; /* #2A2A2E hairline */
     --input: 240 5% 17%;
-    --ring: 39 88% 59%;
+    --ring: 12 81% 65%;
   }
 }
 
@@ -261,7 +261,7 @@
   animation: weight-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
 }
 
-/* Loading skeletons: turmeric shimmer */
+/* Loading skeletons: accent shimmer */
 @keyframes shimmer {
   from {
     background-position: 100% 0;

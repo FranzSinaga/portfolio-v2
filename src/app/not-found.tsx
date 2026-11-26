@@ -15,7 +15,7 @@ const GlobalNotFound = () => {
           Go to the home page
         </Link>
       </div>
-      <Particles className='absolute inset-0' quantity={200} ease={80} color={selectedTheme === 'dark' ? '#F2B33D' : '#8F5C00'} refresh />
+      <Particles className='absolute inset-0' quantity={200} ease={80} color={selectedTheme === 'dark' ? '#EE7B5F' : '#A3402A'} refresh />
     </div>
   )
 }

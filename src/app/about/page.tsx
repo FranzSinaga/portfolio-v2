@@ -7,16 +7,14 @@ export const metadata = {
 
 const AboutPage = () => {
   return (
-    <div className='mt-5'>
-      <div className='mx-auto max-w-300 space-y-10'>
-        <BlurFade inView>
-          <AboutMe />
-        </BlurFade>
+    <div className='mx-auto mt-5 max-w-300 space-y-16 pb-10 md:space-y-20'>
+      <BlurFade inView>
+        <AboutMe />
+      </BlurFade>
 
-        <BlurFade inView>
-          <Stacks />
-        </BlurFade>
-      </div>
+      <BlurFade inView>
+        <Stacks />
+      </BlurFade>
 
       <BlurFade inView>
         <Footer />

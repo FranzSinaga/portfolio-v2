@@ -1,8 +1,11 @@
 'use client'
+import { useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { animate } from 'animejs'
 import { IconMoonStars, IconSun } from '@tabler/icons-react'
 import { MENUS_LIST, cn } from '@/lib'
+import { motionMs } from '@/hooks'
 
 import { Theme } from '@/types/theme.type'
 import type { ThemeOrigin } from '@/hooks/use-theme'
@@ -16,6 +19,23 @@ interface Props {
 const MenuList = ({ selectedTheme, setSelectedTheme, onClick }: Props) => {
   const currentPath = usePathname()
   const isDark = selectedTheme === 'dark'
+
+  // The active highlight lives inside the active link (so it always fits it exactly);
+  // on a route change it slides there from the previous item's position. -z-10 against the list's
+  // stacking context (isolate on the ul) keeps it behind every item it passes, not just its own.
+  const indicatorRef = useRef<HTMLSpanElement>(null)
+  const lastY = useRef<number | null>(null)
+  useLayoutEffect(() => {
+    const el = indicatorRef.current
+    if (!el) {
+      lastY.current = null
+      return
+    }
+    const y = (el.parentElement as HTMLElement).offsetTop
+    if (lastY.current !== null && lastY.current !== y) animate(el, { translateY: [lastY.current - y, 0], duration: motionMs(350), ease: 'outCubic' })
+    lastY.current = y
+  }, [currentPath])
+
   return (
     <div className='flex h-[calc(100vh-2.5rem)] w-full flex-col justify-between'>
       <div className='space-y-10'>
@@ -23,7 +43,7 @@ const MenuList = ({ selectedTheme, setSelectedTheme, onClick }: Props) => {
           <span className='text-signal-ink'>_</span>franz
         </Link>
         <nav aria-label='Main'>
-          <ul className='flex flex-col gap-y-1 text-sm'>
+          <ul className='relative isolate flex flex-col gap-y-1 text-sm'>
             {MENUS_LIST.map(e => {
               const Icon = e.icon
               const isActive = e.link === '/' ? currentPath === '/' : currentPath.startsWith(e.link)
@@ -35,10 +55,14 @@ const MenuList = ({ selectedTheme, setSelectedTheme, onClick }: Props) => {
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
                       'relative flex items-center gap-x-3 rounded-md py-2.5 pl-4 transition-colors',
-                      isActive ? 'bg-muted text-foreground font-semibold' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+                      isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                     )}
                   >
-                    {isActive && <span aria-hidden className='bg-signal absolute inset-y-2 left-0 w-[3px] rounded-full' />}
+                    {isActive && (
+                      <span ref={indicatorRef} aria-hidden className='bg-muted absolute inset-0 -z-10 rounded-md'>
+                        <span className='bg-signal absolute inset-y-2 left-0 w-[3px] rounded-full' />
+                      </span>
+                    )}
                     {Icon && <Icon size={18} />}
                     {e.name}
                   </Link>

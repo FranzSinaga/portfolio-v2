@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { GitHubCalendar } from 'react-github-calendar'
 
 import { useTheme } from '@/hooks'
@@ -12,6 +13,10 @@ const CALENDAR_THEME = {
 // compact: smaller blocks so a full year fits a narrower column (home)
 export const GitHubContributions = ({ compact, className = 'mx-auto' }: { compact?: boolean; className?: string }) => {
   const { selectedTheme } = useTheme()
+  // Browser only: the data is fetched client-side and the size depends on the window, so a server render couldn't match
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  if (!mounted) return null
   return (
     <GitHubCalendar
       className={className}

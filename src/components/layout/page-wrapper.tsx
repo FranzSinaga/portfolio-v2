@@ -42,7 +42,9 @@ const PageWrapper = ({
     else if (mainRef.current) mainRef.current.scrollTop = 0
   }, [pathname, lenisRef])
 
-  if (isLoading || intro === 'pending') return <></>
+  // Before the theme and intro are known (the server render and hydration), the page is still rendered but hidden,
+  // so the HTML that crawlers fetch contains the content; visitors see nothing until the intro or site mounts
+  if (isLoading || intro === 'pending') return <div hidden>{children}</div>
   return (
     <>
       {intro !== 'play' && (

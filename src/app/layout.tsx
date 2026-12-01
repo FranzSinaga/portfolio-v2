@@ -2,7 +2,9 @@ import React from 'react'
 import { Bricolage_Grotesque } from 'next/font/google'
 import { GeistMono } from 'geist/font/mono'
 
-import { IS_LOCAL } from '@/lib/constants'
+import type { Metadata } from 'next'
+
+import { IS_LOCAL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/constants'
 import { getLatestRelease } from '@/lib/github'
 
 import ScreenIndicator from '@/components/screen-indicator'
@@ -14,10 +16,15 @@ import './globals.css'
 
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', axes: ['opsz'] })
 
-export const metadata = {
-  title: 'Franz',
-  description:
-    'Experienced web developer who showcases responsive and easy-to-use web applications. Skilled in front-end technologies, with a focus on clean code and innovative solutions.'
+// Pages set their own title, description and canonical; the Open Graph image comes from opengraph-image.tsx
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} | Software Engineer`, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' }
 }
 
 const RootLayout = async ({

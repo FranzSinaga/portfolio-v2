@@ -6,7 +6,8 @@ import { Textarea } from '@/components/ui/textarea'
 import { IconSend } from '@tabler/icons-react'
 
 export const metadata = {
-  title: 'Franz | Contact'
+  title: 'Contact',
+  robots: { index: false }
 }
 
 const ContactPage = () => {

@@ -1,10 +1,13 @@
+import type { Metadata } from 'next'
 import BlurFade from '@/components/magicui/blur-fade'
 import { ProjectCard } from '@/components/project-card'
 import { PROJECTS_LIST } from '@/lib'
 import { IconArrowRight } from '@tabler/icons-react'
 
-export const metadata = {
-  title: 'Franz | Projects'
+export const metadata: Metadata = {
+  title: 'Projects',
+  description: 'Projects by Franz Sinaga, including a self-hosted Payload headless CMS, a browser-based developer tools app and this portfolio.',
+  alternates: { canonical: '/projects' }
 }
 
 const ProjectsPage = () => {
@@ -12,7 +15,7 @@ const ProjectsPage = () => {
     <div className='mx-auto mt-5 max-w-300'>
       <BlurFade inView>
         <div className='flex items-end justify-between gap-4'>
-          <h3 className='font-bold'>Projects</h3>
+          <h1 className='text-xl font-bold md:text-2xl'>Projects</h1>
           <a
             href='https://github.com/FranzSinaga'
             target='_BLANK'

@@ -1,8 +1,11 @@
+import type { Metadata } from 'next'
 import BlurFade from '@/components/magicui/blur-fade'
 import { AboutMe, Footer, Stacks } from './components'
 
-export const metadata = {
-  title: 'Franz | About'
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'About Franz Sinaga, a software engineer in Indonesia: background, the tools I use every day, and GitHub activity.',
+  alternates: { canonical: '/about' }
 }
 
 const AboutPage = () => {

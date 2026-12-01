@@ -1,4 +1,7 @@
-'use client'
+export const metadata = {
+  title: 'Playground',
+  robots: { index: false }
+}
 
 const Playground = () => {
   return (

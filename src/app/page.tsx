@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import BlurFade from '@/components/magicui/blur-fade'
@@ -5,17 +6,32 @@ import SocialList from '@/components/social'
 import { ProjectImage, ProjectStacks } from '@/components/project-card'
 import { StackGrid } from '@/components/stack-grid'
 import { GitHubContributions } from '@/components/github-contributions'
-import { PROJECTS_LIST } from '@/lib'
+import { JsonLd } from '@/components/json-ld'
+import { PROJECTS_LIST, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib'
 
 import { Now } from './components/overview'
 
-export const metadata = {
-  title: 'Franz | Home'
+export const metadata: Metadata = {
+  title: { absolute: `${SITE_NAME} | Software Engineer` },
+  alternates: { canonical: '/' }
 }
 
 const Home = () => {
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: SITE_NAME,
+          url: SITE_URL,
+          jobTitle: 'Software Engineer',
+          description: SITE_DESCRIPTION,
+          address: { '@type': 'PostalAddress', addressCountry: 'ID' },
+          knowsAbout: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'Go'],
+          sameAs: SOCIAL_LINKS
+        }}
+      />
       <div className='relative flex h-dvh flex-col items-center justify-center overflow-hidden lg:h-full'>
         <div
           aria-hidden

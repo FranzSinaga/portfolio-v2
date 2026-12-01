@@ -5,7 +5,8 @@ import { StyleGuideContainer } from './components/container'
 import { IconBrandTailwind, IconTimeDuration0 } from '@tabler/icons-react'
 
 export const metadata = {
-  title: 'Franz | Style Guide'
+  title: 'Style Guide',
+  robots: { index: false }
 }
 
 const StyleGuidePage = () => {

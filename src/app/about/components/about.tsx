@@ -3,7 +3,7 @@ import SocialList from '@/components/social'
 
 export const AboutMe = () => {
   return (
-    <div className='text-foreground space-y-8 rounded-2xl border px-5 py-10 md:p-10'>
+    <div className='text-foreground space-y-8 md:rounded-2xl md:border md:p-10'>
       <h1 className='hidden'>About</h1>
       <BlurFade inView delay={0.2}>
         <p className='text-lg leading-relaxed'>

@@ -259,6 +259,16 @@
   animation: weight-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
 }
 
+/* GitHub calendar on phones: start scrolled to the latest months instead of the oldest */
+@media (max-width: 639px) {
+  .react-activity-calendar__scroll-container {
+    direction: rtl;
+  }
+  .react-activity-calendar__scroll-container > * {
+    direction: ltr;
+  }
+}
+
 /* Loading skeletons: accent shimmer */
 @keyframes shimmer {
   from {

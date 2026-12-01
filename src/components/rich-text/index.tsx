@@ -112,7 +112,7 @@ const CodeBlockComponents = ({ name, code, language, showLineNumbers }: { name: 
           </span>
         </Button>
       </div>
-      <SyntaxHighlighter style={dracula} showLineNumbers={showLineNumbers} language={language} PreTag='div'>
+      <SyntaxHighlighter style={dracula} showLineNumbers={showLineNumbers} language={language} PreTag='div' customStyle={{ margin: 0, padding: '0.75rem' }}>
         {code}
       </SyntaxHighlighter>
     </div>

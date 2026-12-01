@@ -18,7 +18,7 @@ const Home = () => {
             Hello there <span className='wave'>👋</span>, I&apos;m
           </p>
         </BlurFade>
-        <h1 className='name-sweep mt-2 text-[clamp(3.5rem,11vw,9.5rem)] leading-[0.86]'>
+        <h1 className='name-sweep mt-2 text-[27vw] leading-[0.86] md:text-[clamp(3.5rem,11vw,9.5rem)]'>
           Franz
           <br />
           Sinaga

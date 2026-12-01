@@ -28,16 +28,11 @@ const projectList = [
     stacks: ['Payload CMS', 'Next.js', 'PostgreSQL', 'Docker']
   },
   {
-    image: '/projects/project-covid.jpg',
-    description: 'Build a website to display the number of corona virus cases that occurred in Indonesia',
-    title: 'Indonesia Covid Data',
-    stacks: ['React.js', 'Bootstrap', 'Rest API']
-  },
-  {
-    image: '/projects/simple-todo-list.png',
-    description: 'Building a simple Todo web app to organize the activities you want to do',
-    title: 'Simple Todo List',
-    stacks: ['React.js', 'Redux', 'Tailwind CSS']
+    image: '/projects/devtools-web.png',
+    description:
+      'Collection of developer tools in one app, from UUID, QR and password generators to JWT, Base64 and URL encoders, a JSON formatter and converters, all running entirely in the browser',
+    title: 'DevTools Web',
+    stacks: ['SvelteKit', 'Svelte 5', 'Tailwind CSS', 'shadcn-svelte']
   },
   {
     image: '/projects/portfolio-margaretta.png',

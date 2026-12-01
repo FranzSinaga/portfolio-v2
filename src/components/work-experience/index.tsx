@@ -13,10 +13,10 @@ interface Res {
   docs: FranzWorkExperience[]
 }
 
-const endOf = (e: FranzWorkExperience) => (e.untilNow || !e.endDate ? dayjs() : dayjs(e.endDate))
-const range = (e: FranzWorkExperience) => `${dayjs(e.startDate).format('MMM YYYY')} – ${e.untilNow || !e.endDate ? 'Present' : dayjs(e.endDate).format('MMM YYYY')}`
+export const endOf = (e: FranzWorkExperience) => (e.untilNow || !e.endDate ? dayjs() : dayjs(e.endDate))
+export const range = (e: FranzWorkExperience) => `${dayjs(e.startDate).format('MMM YYYY')} – ${e.untilNow || !e.endDate ? 'Present' : dayjs(e.endDate).format('MMM YYYY')}`
 
-const duration = (start: string, end: dayjs.Dayjs) => {
+export const duration = (start: string, end: dayjs.Dayjs) => {
   const months = end.diff(dayjs(start), 'month') + 1
   const y = Math.floor(months / 12)
   const m = months % 12
@@ -65,14 +65,20 @@ const useTimelineProgress = (listRef: RefObject<HTMLOListElement | null>, count:
   }, [listRef, count])
 }
 
-export const WorkExperience = () => {
-  const { data, isLoading, error, mutate, isValidating } = useSWR<Res>(`${PAYLOAD_API_URL}/api/franz-work-experience?depth=1`, fetcher, {
+// Shared by the experience page and the home overview, so they reuse one cached request
+export const useWorkExperiences = () => {
+  const swr = useSWR<Res>(`${PAYLOAD_API_URL}/api/franz-work-experience?depth=1`, fetcher, {
     revalidateIfStale: false,
     revalidateOnFocus: false,
     revalidateOnReconnect: false
   })
   // Newest first
-  const docs = data?.docs && [...data.docs].sort((a, b) => dayjs(b.startDate).valueOf() - dayjs(a.startDate).valueOf())
+  const docs = swr.data?.docs && [...swr.data.docs].sort((a, b) => dayjs(b.startDate).valueOf() - dayjs(a.startDate).valueOf())
+  return { ...swr, docs }
+}
+
+export const WorkExperience = () => {
+  const { docs, isLoading, error, mutate, isValidating } = useWorkExperiences()
   const listRef = useRef<HTMLOListElement>(null)
   useTimelineProgress(listRef, docs?.length ?? 0)
 

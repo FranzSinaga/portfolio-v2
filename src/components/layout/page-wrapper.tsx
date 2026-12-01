@@ -1,22 +1,25 @@
 'use client'
 import React from 'react'
-import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import { useSmoothScroll, useTheme } from '@/hooks'
 import { CommandMenuProvider } from '@/context/command-menu-context'
 
-import MenuList from '@/components/layout/menu'
+import MenuList, { ReleaseLink, ThemeSwitch } from '@/components/layout/menu'
 import BottomSection from '@/components/bottom-section'
 import { Intro } from '@/components/intro'
 import { CommandMenu } from '@/components/command-menu'
 import { MobileSidebar } from '@/components/layout/mobile-sidebar'
-import { IconMenu, IconMoodSmile } from '@tabler/icons-react'
+import { IconLayoutSidebarLeftExpand } from '@tabler/icons-react'
+import type { Release } from '@/lib/github'
 
 const PageWrapper = ({
-  children
+  children,
+  release
 }: Readonly<{
   children: React.ReactNode
+  release: Release | null
 }>) => {
   const pathname = usePathname()
   const { isLoading, selectedTheme, switchTheme } = useTheme()
@@ -49,20 +52,29 @@ const PageWrapper = ({
             <MobileSidebar open={isOpenSheet} onOpenChange={setIsOpenSheet} />
             {/* END MOBILE SIDEBAR */}
             {/* DESKTOP SIDEBAR MENU */}
-            <aside id='desktop-sidebar' className='bg-background hidden w-[20dvw] p-5 font-mono lg:block'>
-              <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} />
+            <aside id='desktop-sidebar' className='bg-background hidden w-[20dvw] px-5 pt-5 pb-1.5 font-mono lg:block'>
+              <MenuList
+                selectedTheme={selectedTheme ?? 'dark'}
+                setSelectedTheme={switchTheme}
+                bottom={
+                  <div className='flex items-center justify-between gap-x-2'>
+                    <ThemeSwitch selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} />
+                    {release && <ReleaseLink release={release} />}
+                  </div>
+                }
+              />
             </aside>
             {/* END DESKTOP SIDEBAR MENU */}
 
             <main className='bg-content-background w-full min-w-0 rounded-t-[20px] lg:mt-5 lg:mr-5 lg:flex lg:h-[calc(100%-1.25rem)] lg:flex-col lg:border-x lg:border-t lg:shadow-[0_-1px_0_0_hsl(var(--foreground)/0.04),0_24px_60px_-30px_hsl(var(--foreground)/0.25)]'>
               {/* MOBILE SHEET MENU */}
-              <div id='mobile-sidebar' className='bg-content-background/85 sticky top-0 z-10 flex items-center justify-between border-b backdrop-blur-md lg:hidden'>
-                <button type='button' aria-label='Open menu' onClick={() => setIsOpenSheet(true)} className='text-foreground mr-2 cursor-pointer px-3 py-2.5'>
-                  <IconMenu size={22} />
+              <div id='mobile-sidebar' className='bg-content-background/85 sticky top-0 z-10 flex h-14 items-center border-b backdrop-blur-md lg:hidden'>
+                <button type='button' aria-label='Open menu' onClick={() => setIsOpenSheet(true)} className='text-foreground ml-2 cursor-pointer px-3 py-2.5'>
+                  <IconLayoutSidebarLeftExpand size={24} stroke={1.75} />
                 </button>
-
-                <Image src={selectedTheme === 'light' ? '/logo-black.png' : '/logo-white.png'} width={25} height={25} alt='icons' />
-                <IconMoodSmile size={45} className='text-foreground mr-2 px-3' />
+                <Link href='/' className='text-foreground absolute left-1/2 -translate-x-1/2 font-sans text-2xl font-extrabold tracking-tight'>
+                  <span className='text-signal-ink'>_</span>franz
+                </Link>
               </div>
               {/* END MOBILE SHEET MENU */}
 

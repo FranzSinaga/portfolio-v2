@@ -2,8 +2,9 @@ import React from 'react'
 import { animate } from 'animejs'
 import { motionMs, useHandleOpen, usePresence, useTheme } from '@/hooks'
 
-import MenuList from './menu'
-import { IconX } from '@tabler/icons-react'
+import MenuList, { ThemeSwitch } from './menu'
+import SocialList from '@/components/social'
+import { IconLayoutSidebarLeftCollapse } from '@tabler/icons-react'
 
 interface SidebarProps {
   open: boolean
@@ -28,14 +29,16 @@ export const MobileSidebar = ({ open, onOpenChange }: SidebarProps) => {
     mounted && (
       <div ref={backdropRef} style={{ opacity: 0 }} className='bg-background/70 fixed top-0 right-0 z-50 h-dvh w-dvw backdrop-blur-sm'>
         <div className='flex h-full items-center'>
-          <div ref={ref} style={{ transform: 'translateX(-100%)' }} className='bg-background max-w-[75dvw] rounded-r-2xl border-r py-2 font-mono md:max-w-md'>
-            <div className='custom-scrollbar h-dvh w-[75dvw] p-4 md:w-md'>
-              <div className='relative'>
-                <div className='absolute right-0 cursor-pointer'>
-                  <IconX size={20} />
-                </div>
-              </div>
-              <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} onClick={() => onOpenChange(false)} />
+          <div ref={ref} style={{ transform: 'translateX(-100%)' }} className='bg-background flex h-dvh max-w-[75dvw] flex-col rounded-r-2xl border-r font-mono md:max-w-md'>
+            {/* Same height as the page's top bar; the button lines up with the menu icons below */}
+            <div className='flex h-14 shrink-0 items-center justify-between border-b px-4'>
+              <button type='button' aria-label='Close menu' onClick={() => onOpenChange(false)} className='ml-3 cursor-pointer p-1'>
+                <IconLayoutSidebarLeftCollapse size={20} stroke={1.75} />
+              </button>
+              <ThemeSwitch selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} />
+            </div>
+            <div className='custom-scrollbar min-h-0 w-[75dvw] flex-1 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:w-md'>
+              <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} onClick={() => onOpenChange(false)} hideBrand bottom={<SocialList compact />} />
             </div>
           </div>
         </div>

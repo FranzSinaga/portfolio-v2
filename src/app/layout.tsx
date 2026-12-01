@@ -6,6 +6,7 @@ import { IS_LOCAL } from '@/lib/constants'
 
 import ScreenIndicator from '@/components/screen-indicator'
 import PageWrapper from '@/components/layout/page-wrapper'
+import { TopProgress } from '@/components/top-progress'
 
 import 'lenis/dist/lenis.css'
 import './globals.css'
@@ -26,6 +27,7 @@ const RootLayout = ({
   return (
     <html lang='en' className={`${bricolage.variable} ${GeistMono.variable}`}>
       <body>
+        <TopProgress />
         <PageWrapper>{children}</PageWrapper>
         {IS_LOCAL && <ScreenIndicator />}
       </body>

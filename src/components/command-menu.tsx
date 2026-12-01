@@ -2,6 +2,7 @@
 import React from 'react'
 import { animate } from 'animejs'
 import { useRouter } from 'next/navigation'
+import { startProgress } from '@/components/top-progress'
 
 import { useCommandMenuContext } from '@/context/command-menu-context'
 import { motionMs, useTheme, useHandleOpen, usePresence } from '@/hooks'
@@ -75,6 +76,7 @@ export const CommandMenu = () => {
                         key={e.link}
                         value={e.name}
                         onSelect={() => {
+                          startProgress(e.link)
                           push(e.link)
                           setOpen(false)
                         }}

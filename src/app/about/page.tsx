@@ -12,13 +12,13 @@ const AboutPage = () => {
         <AboutMe />
       </BlurFade>
 
-      <BlurFade inView>
+      {/* On load, reveal top to bottom: the About card's own items finish at ~0.4s */}
+      <BlurFade inView initialDelay={0.6}>
         <Stacks />
       </BlurFade>
 
-      <BlurFade inView>
-        <Footer />
-      </BlurFade>
+      {/* Footer items animate individually (see footer.tsx) */}
+      <Footer />
     </div>
   )
 }

@@ -31,13 +31,22 @@ export const GetDetailBlog = () => {
 
   return (
     <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs} onRetry={() => mutate()} loader={<BlogPostSkeleton />}>
-      <GoBackDetailBlog />
-      <article className='space-y-4 text-lg leading-relaxed [&_h1]:mt-10 [&_h1,&_h2,&_h3]:font-bold [&_h2]:mt-8 [&_h3]:mt-6'>
-        <RichText content={docs?.content} />
-      </article>
+      {docs && <BlogPost post={docs} />}
     </AsyncState>
   )
 }
+
+// Also rendered on the server by the post page (see src/lib/blog.ts). The title is in the content's own
+// headings and cover image, so the page's h1 is for screen readers and search engines only.
+export const BlogPost = ({ post }: { post: Blog }) => (
+  <>
+    <GoBackDetailBlog />
+    <h1 className='sr-only'>{post.title}</h1>
+    <article className='space-y-4 text-lg leading-relaxed [&_h1]:mt-10 [&_h1,&_h2,&_h3]:font-bold [&_h2]:mt-8 [&_h3]:mt-6'>
+      <RichText content={post.content} />
+    </article>
+  </>
+)
 
 // Same shape as a post: back button, title, paragraphs, a code/image block, more paragraphs
 const BlogPostSkeleton = () => (

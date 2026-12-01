@@ -22,6 +22,13 @@ export const MENUS_LIST: { name: Menus; link: string; icon?: Icon }[] = [
 export const IS_LOCAL = process.env.NODE_ENV !== 'production'
 export const PAYLOAD_API_URL = process.env.NEXT_PUBLIC_PAYLOAD_API_URL
 
+// Production origin: canonical URLs, sitemap, Open Graph and structured data
+export const SITE_URL = 'https://franzsinaga.com'
+export const SITE_NAME = 'Franz Sinaga'
+export const SITE_DESCRIPTION =
+  'Franz Sinaga is a software engineer in Indonesia with over 5 years of experience building scalable web applications with React, Next.js, Vue and TypeScript.'
+export const SOCIAL_LINKS = ['https://github.com/FranzSinaga', 'https://www.linkedin.com/in/franzsng/']
+
 export interface Project {
   image: string
   // Optional screenshot for the light theme; `image` is then shown in dark only

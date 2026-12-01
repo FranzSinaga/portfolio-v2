@@ -21,6 +21,13 @@ const projectList = [
     stacks: ['Next.js', 'Tailwind CSS', 'anime.js', 'Payload CMS']
   },
   {
+    image: '/projects/payload-cms.png',
+    description:
+      'Fully customized, self-hosted Payload 3 headless CMS that serves content for multiple independent sites, with a customized admin panel, Lexical rich-text blocks, and Postgres migrations',
+    title: 'Payload Headless CMS',
+    stacks: ['Payload CMS', 'Next.js', 'PostgreSQL', 'Docker']
+  },
+  {
     image: '/projects/project-covid.jpg',
     description: 'Build a website to display the number of corona virus cases that occurred in Indonesia',
     title: 'Indonesia Covid Data',

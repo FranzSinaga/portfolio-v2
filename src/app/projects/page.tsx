@@ -15,6 +15,7 @@ const projectList = [
   },
   {
     image: '/projects/portfolio-v2.png',
+    imageLight: '/projects/portfolio-v2-light.png',
     description: 'Portfolio website version 2 built with Next.js and Tailwind CSS, animated with anime.js, with a blog powered by Payload CMS',
     title: 'Portfolio V2',
     stacks: ['Next.js', 'Tailwind CSS', 'anime.js', 'Payload CMS']

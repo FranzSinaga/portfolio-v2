@@ -25,7 +25,7 @@ const Home = () => {
         </h1>
         <BlurFade inView delay={1.1}>
           <p className='mt-6 ml-1 max-w-md text-lg leading-snug md:text-xl'>
-            <span className='font-semibold'>Frontend Engineer</span>{' '}
+            <span className='font-semibold'>Software Engineer</span>{' '}
             <span className='text-muted-foreground'>in Indonesia, building enterprise web apps with React, Vue and TypeScript.</span>
           </p>
         </BlurFade>

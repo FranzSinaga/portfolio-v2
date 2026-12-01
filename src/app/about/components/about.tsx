@@ -7,12 +7,12 @@ export const AboutMe = () => {
       <h1 className='hidden'>About</h1>
       <BlurFade inView delay={0.2}>
         <p className='text-lg leading-relaxed'>
-          I am a <span className='font-bold'>Frontend Engineer</span> based in Indonesia with over 5 years of experience building scalable, high-performance web applications.
-          Experienced in developing modern applications using <span className='font-bold'>React, Vue.js, and TypeScript</span>, with a strong focus on clean architecture,
+          I am a <span className='font-bold'>Software Engineer</span> based in Indonesia with over 5 years of experience building scalable, high-performance web applications.
+          Experienced in developing modern applications using <span className='font-bold'>React, Next.js, Vue.js, and TypeScript</span>, with a strong focus on clean architecture,
           maintainability, and user experience.
-          <br /> Currently, I work at one of the leading insurance companies in Indonesia, where I develop enterprise-grade web applications and reusable frontend systems.
-          Previously, I contributed to digital product development in one of the largest banks in Indonesia. <br />I enjoy turning complex business requirements into intuitive and
-          efficient user interfaces, while continuously exploring modern web technologies, frontend architecture, performance optimization, and developer experience.
+          <br /> Currently, I work on Indonesia&apos;s national government procurement platform. Previously, I built enterprise-grade applications at one of the leading insurance
+          companies in Indonesia and contributed to digital products at one of the largest banks in Indonesia. <br />I enjoy turning complex business requirements into reliable and
+          intuitive software, while continuously exploring modern technologies, software architecture, performance optimization, and developer experience.
         </p>
       </BlurFade>
       <BlurFade inView delay={0.4}>

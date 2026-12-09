@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { createTimeline, stagger } from 'animejs'
+import { createTimeline, stagger, steps } from 'animejs'
 
 interface IntroProps {
   /** Called when the site should mount underneath (just before the intro lifts away) */
@@ -27,7 +27,7 @@ export const Intro = ({ onReveal, onDone }: IntroProps) => {
           { to: 0, duration: 140 },
           { to: 1, duration: 140 }
         ],
-        ease: 'steps(1)'
+        ease: steps(1)
       })
       .add(el.querySelectorAll('.intro-letter'), { opacity: [0, 1], translateY: ['0.35em', '0em'], duration: 450, delay: stagger(55), ease: 'outCubic' }, '-=80')
       .add(el.querySelector('.intro-cursor')!, { width: ['0.5em', '200vw'], duration: 650, ease: 'inOutQuart' }, '+=120')

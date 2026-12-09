@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { IconArrowDown } from '@tabler/icons-react'
 
 import BlurFade from '@/components/magicui/blur-fade'
 import SocialList from '@/components/social'
@@ -32,7 +33,7 @@ const Home = () => {
           sameAs: SOCIAL_LINKS
         }}
       />
-      <div className='relative flex h-dvh flex-col items-center justify-center overflow-hidden lg:h-full'>
+      <div className='relative flex h-dvh flex-col items-center justify-center overflow-hidden pb-20 lg:h-full'>
         <div
           aria-hidden
           className='pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.14)_1px,transparent_1px)] mask-[radial-gradient(520px_circle_at_center,white,transparent)] bg-size-[22px_22px]'
@@ -43,7 +44,7 @@ const Home = () => {
               Hello there <span className='wave'>👋</span>, I&apos;m
             </p>
           </BlurFade>
-          <h1 className='name-sweep mt-2 text-[27vw] leading-[0.86] md:text-[clamp(3.5rem,11vw,9.5rem)]'>
+          <h1 className='name-sweep mt-2 text-[27vw] leading-[0.86] md:text-[clamp(3rem,9.5vw,8rem)]'>
             Franz
             <br />
             Sinaga
@@ -58,10 +59,15 @@ const Home = () => {
             <SocialList />
           </BlurFade>
         </div>
+        <BlurFade inView delay={1.4} className='absolute bottom-6 left-1/2 -translate-x-1/2'>
+          <a href='#overview' aria-label='Scroll to overview' className='text-muted-foreground hover:text-signal block p-2 transition-colors'>
+            <IconArrowDown size={22} className='motion-safe:animate-bounce' />
+          </a>
+        </BlurFade>
       </div>
 
       {/* Below the hero: one row per topic, heading on the left (sticky on desktop) and content on the right */}
-      <div className='mx-auto max-w-300 pb-6'>
+      <div id='overview' className='mx-auto max-w-300 pb-6'>
         <Row title='Now' description='Where I work and the basics.' link={{ href: '/experience', label: 'Work history' }}>
           <Now />
         </Row>

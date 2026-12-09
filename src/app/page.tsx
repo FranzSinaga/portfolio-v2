@@ -72,7 +72,7 @@ const Home = () => {
           <Now />
         </Row>
 
-        <Row title='Selected work' description="Projects I've built and run myself." link={{ href: '/projects', label: 'All projects' }}>
+        <Row title='Selected work' description="Products I've built at work and on my own." link={{ href: '/projects', label: 'All projects' }}>
           <ul className='space-y-10'>
             {PROJECTS_LIST.filter(p => p.featured).map(p => (
               <li key={p.title} className='grid gap-x-6 gap-y-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'>

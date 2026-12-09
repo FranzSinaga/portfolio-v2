@@ -42,18 +42,20 @@ export interface Project {
 
 export const PROJECTS_LIST: Project[] = [
   {
-    image: '/projects/portfolio-v1.png',
-    description: 'Portfolio website version 1 was created using Next.js and Flowbite UI components',
-    title: 'Portfolio V1',
-    stacks: ['Next.js', 'Tailwind CSS']
+    image: '/projects/inaproc-katalog.png',
+    description:
+      "INAPROC e-Katalog, Indonesia's government procurement platform, where I build the payments domain with my team at GovTech Procurement, from Virtual Account, QRIS and credit card flows to vendor billing, in a large Next.js monorepo",
+    title: 'INAPROC e-Katalog',
+    featured: true,
+    stacks: ['Next.js', 'React', 'TypeScript', 'GraphQL', 'Turborepo', 'Vitest']
   },
   {
-    image: '/projects/portfolio-v2.png',
-    imageLight: '/projects/portfolio-v2-light.png',
-    description: 'Portfolio website version 2 built with Next.js and Tailwind CSS, animated with anime.js, with a blog powered by Payload CMS',
-    title: 'Portfolio V2',
+    image: '/projects/polaris-msig.png',
+    description:
+      'POLARIS, the core web application of MSIG Life Insurance Indonesia, built with my team at MSIG with a focus on performance, scalable Zustand state management and reusable components',
+    title: 'POLARIS by MSIG Life',
     featured: true,
-    stacks: ['Next.js', 'Tailwind CSS', 'anime.js', 'Payload CMS']
+    stacks: ['React', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Zustand']
   },
   {
     image: '/projects/payload-cms.png',
@@ -72,9 +74,22 @@ export const PROJECTS_LIST: Project[] = [
     stacks: ['SvelteKit', 'Svelte 5', 'Tailwind CSS', 'shadcn-svelte']
   },
   {
+    image: '/projects/portfolio-v2.png',
+    imageLight: '/projects/portfolio-v2-light.png',
+    description: 'Portfolio website version 2 built with Next.js and Tailwind CSS, animated with anime.js, with a blog powered by Payload CMS',
+    title: 'Portfolio V2',
+    stacks: ['Next.js', 'Tailwind CSS', 'anime.js', 'Payload CMS']
+  },
+  {
     image: '/projects/portfolio-margaretta.png',
     description: 'Building high performance and great user experience portofolio for client using shadcn/ui and Magic UI components',
     title: 'Web Portfolio',
     stacks: ['Remix', 'Tailwind CSS']
+  },
+  {
+    image: '/projects/portfolio-v1.png',
+    description: 'Portfolio website version 1 was created using Next.js and Flowbite UI components',
+    title: 'Portfolio V1',
+    stacks: ['Next.js', 'Tailwind CSS']
   }
 ]

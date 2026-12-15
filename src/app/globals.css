@@ -283,10 +283,20 @@
   background-size: 200% 100%;
   animation: shimmer 1.8s linear infinite;
 }
+/* 404: the intro's coral underscore, blinking like a cursor after the requested address */
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-blink {
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
 @media (prefers-reduced-motion: reduce) {
   .name-sweep,
   .wave,
-  .shimmer {
+  .shimmer,
+  .cursor-blink {
     animation: none;
   }
 }

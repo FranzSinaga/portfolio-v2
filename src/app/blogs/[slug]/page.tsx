@@ -16,6 +16,8 @@ const load = (slug: string) => getPost(slug).catch(() => undefined)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await load(slug)
+  // null: the CMS has no such post, so the page renders the 404
+  if (post === null) return { title: 'Page not found' }
   if (!post) return { title: 'Blog', alternates: { canonical: `/blogs/${slug}` } }
   const description = post.excerpt ?? undefined
   return {

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { IconArrowDown } from '@tabler/icons-react'
 
 import BlurFade from '@/components/magicui/blur-fade'
@@ -8,6 +7,7 @@ import { ProjectImage, ProjectStacks } from '@/components/project-card'
 import { StackGrid } from '@/components/stack-grid'
 import { GitHubContributions } from '@/components/github-contributions'
 import { JsonLd } from '@/components/json-ld'
+import { IndexRow } from '@/components/index-row'
 import { PROJECTS_LIST, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from '@/lib'
 
 import { Now } from './components/overview'
@@ -68,11 +68,11 @@ const Home = () => {
 
       {/* Below the hero: one row per topic, heading on the left (sticky on desktop) and content on the right */}
       <div id='overview' className='mx-auto max-w-300 pb-6'>
-        <Row title='Now' description='Where I work and the basics.' link={{ href: '/experience', label: 'Work history' }}>
+        <IndexRow title='Now' description='Where I work and the basics.' link={{ href: '/experience', label: 'Work history' }}>
           <Now />
-        </Row>
+        </IndexRow>
 
-        <Row title='Selected work' description="Products I've built at work and on my own." link={{ href: '/projects', label: 'All projects' }}>
+        <IndexRow title='Selected work' description="Products I've built at work and on my own." link={{ href: '/projects', label: 'All projects' }}>
           <ul className='space-y-10'>
             {PROJECTS_LIST.filter(p => p.featured).map(p => (
               <li key={p.title} className='grid gap-x-6 gap-y-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]'>
@@ -87,44 +87,22 @@ const Home = () => {
               </li>
             ))}
           </ul>
-        </Row>
+        </IndexRow>
 
-        <Row title='Stack' description='Things I use all the time.' link={{ href: '/about', label: 'About me' }}>
+        <IndexRow title='Stack' description='Things I use all the time.' link={{ href: '/about', label: 'About me' }}>
           <StackGrid />
-        </Row>
+        </IndexRow>
 
-        <Row title='Activity' description='My GitHub contributions over the past year.' link={{ href: 'https://github.com/FranzSinaga', label: 'GitHub profile', external: true }}>
+        <IndexRow
+          title='Activity'
+          description='My GitHub contributions over the past year.'
+          link={{ href: 'https://github.com/FranzSinaga', label: 'GitHub profile', external: true }}
+        >
           <GitHubContributions compact className='' />
-        </Row>
+        </IndexRow>
       </div>
     </>
   )
 }
-
-interface RowProps {
-  title: string
-  description: string
-  link: { href: string; label: string; external?: boolean }
-  children: React.ReactNode
-}
-
-const Row = ({ title, description, link, children }: RowProps) => (
-  <BlurFade inView>
-    <section className='grid gap-y-8 border-t py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-x-10 md:py-16'>
-      <div className='md:sticky md:top-8 md:self-start'>
-        <h3 className='font-bold'>{title}</h3>
-        <p className='text-muted-foreground mt-1 max-w-52'>{description}</p>
-        <Link
-          href={link.href}
-          {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
-          className='decoration-signal/50 hover:decoration-signal mt-4 inline-block text-sm font-semibold underline underline-offset-4 transition-colors'
-        >
-          {link.label}
-        </Link>
-      </div>
-      <div className='min-w-0'>{children}</div>
-    </section>
-  </BlurFade>
-)
 
 export default Home

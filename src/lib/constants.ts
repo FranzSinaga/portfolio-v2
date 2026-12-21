@@ -88,8 +88,9 @@ export const PROJECTS_LIST: Project[] = [
   },
   {
     image: '/projects/portfolio-v1.png',
-    description: 'Portfolio website version 1 was created using Next.js and Flowbite UI components',
+    imageLight: '/projects/portfolio-v1-light.png',
+    description: 'Portfolio website version 1, built with Next.js and Tailwind CSS and animated with Motion, with light and dark themes',
     title: 'Portfolio V1',
-    stacks: ['Next.js', 'Tailwind CSS']
+    stacks: ['Next.js', 'Tailwind CSS', 'Motion']
   }
 ]

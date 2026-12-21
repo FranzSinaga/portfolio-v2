@@ -30,7 +30,7 @@ const ProjectsPage = () => {
         {PROJECTS_LIST.map((e, idx) => (
           <BlurFade key={idx} delay={0.25 + idx * 0.05} inView>
             <div className='w-full lg:h-full'>
-              <ProjectCard data={e} />
+              <ProjectCard data={e} eager={idx < 3} />
             </div>
           </BlurFade>
         ))}

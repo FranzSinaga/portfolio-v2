@@ -242,21 +242,69 @@
   animation: wave 2s infinite;
 }
 
-/* Home name: one weight sweep on first paint (Bricolage wght axis 200-800) */
-@keyframes weight-in {
+/* Home hero letters (NameLens, LensWords): each thins from its resting weight (--rest) to Bricolage's lightest, 200, and
+   turns coral near the pointer (--p, 0-1) or as a hero wave passes (--w, 0-1). Both are set per letter in JS. */
+[data-letter] {
+  --w: 0;
+  --thin: max(var(--p, 0), var(--w));
+  font-weight: calc(var(--rest) - (var(--rest) - 200) * var(--thin));
+  color: color-mix(in oklab, hsl(var(--signal-ink)) calc(var(--thin) * 100%), currentcolor);
+}
+.name-lens {
+  --rest: 800;
+  display: grid;
+  letter-spacing: -0.035em;
+}
+.hero-subtitle {
+  --rest: 400;
+}
+.hero-subtitle .font-semibold {
+  --rest: 600;
+}
+.lens-word {
+  display: inline-grid;
+}
+/* Invisible copy at rest weight: keeps the box at full width, so nothing re-centres or re-wraps while letters thin */
+.name-lens::before,
+.lens-word::before {
+  content: attr(data-text);
+  white-space: pre;
+  visibility: hidden;
+  font-weight: var(--rest);
+}
+.name-lens::before,
+.name-lens > span,
+.lens-word::before,
+.lens-word > span {
+  grid-area: 1 / 1;
+}
+/* Letters of mixed weight can round up 1-2px wider than the copy: don't let that move the next word */
+.lens-word > span {
+  width: 0;
+  white-space: nowrap;
+}
+/* The name's load sweep, letter by letter; --i is the letter's index */
+@keyframes letter-in {
   from {
     font-weight: 200;
-    letter-spacing: 0.02em;
-  }
-  to {
-    font-weight: 800;
-    letter-spacing: -0.035em;
   }
 }
-.name-sweep {
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  animation: weight-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+.name-lens [data-letter] {
+  animation: letter-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.15s + var(--i) * 70ms) backwards;
+}
+
+/* Home hero wave (sendWave): larger coral dots on the same 22px grid, visible only inside a ring of radius --wave-r */
+.hero-wave {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(hsl(var(--signal)) 1.75px, transparent 2.25px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(circle at var(--wave-x) var(--wave-y), transparent calc(var(--wave-r) - 160px), black calc(var(--wave-r) - 30px), transparent var(--wave-r));
+}
+
+/* Home Activity ripple (ActivityReveal): calendar squares scale from their own centre */
+.activity-reveal rect {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 /* GitHub calendar on phones: start scrolled to the latest months instead of the oldest */
@@ -293,7 +341,7 @@
   animation: cursor-blink 1.1s steps(1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .name-sweep,
+  .name-lens [data-letter],
   .wave,
   .shimmer,
   .cursor-blink {

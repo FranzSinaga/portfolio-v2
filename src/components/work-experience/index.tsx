@@ -2,10 +2,12 @@
 import { RefObject, useEffect, useRef } from 'react'
 import useSWR from 'swr'
 import dayjs from 'dayjs'
+import { createTimeline, stagger } from 'animejs'
 
 import { cn, fetcher, PAYLOAD_API_URL } from '@/lib'
 import { RichText } from '@/components/rich-text'
-import BlurFade from '@/components/magicui/blur-fade'
+import { SplitWords } from '@/components/split-words'
+import { useReveal } from '@/hooks'
 import { AsyncState } from '@/components/async-state'
 import { FranzWorkExperience } from '@/types/payload.types'
 
@@ -85,52 +87,70 @@ export const WorkExperience = () => {
   return (
     <AsyncState isLoading={isLoading || isValidating} error={!!error || !docs?.length} onRetry={() => mutate()} loader={<ExperienceSkeleton />}>
       <ol ref={listRef} className='mt-8'>
-        {docs?.map((item, idx, all) => {
-          const isLast = idx === all.length - 1
-          return (
-            <li key={item.id} id={`exp-${item.id}`} className='grid scroll-mt-6 grid-cols-[1.5rem_1fr] gap-x-4 md:grid-cols-[12rem_1.5rem_1fr] md:gap-x-6'>
-              {/* Dates: own column on desktop, above the title on mobile. Text reveals on scroll; the rail stays put */}
-              <BlurFade inView className='text-muted-foreground col-start-2 pt-1 font-mono text-sm md:col-start-1 md:row-start-1 md:text-right'>
-                <p className='text-foreground whitespace-nowrap'>{range(item)}</p>
-                <p className='mt-0.5 text-xs'>{duration(item.startDate, endOf(item))}</p>
-              </BlurFade>
-
-              {/* Rail */}
-              <div className='relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2'>
-                {!isLast && (
-                  <span aria-hidden className='bg-border absolute top-4 bottom-0 w-0.5'>
-                    <span data-rail-fill className='bg-signal absolute inset-0 origin-top' style={{ transform: 'scaleY(0)' }} />
-                  </span>
-                )}
-                <span
-                  aria-hidden
-                  data-rail-dot={idx === 0 ? undefined : ''}
-                  className={cn(
-                    'relative mt-1.5 size-3 rounded-full border-2',
-                    idx === 0
-                      ? 'bg-signal border-signal ring-signal/25 ring-4'
-                      : 'bg-content-background border-muted-foreground/60 data-[reached=true]:border-signal transition-colors'
-                  )}
-                />
-              </div>
-
-              <BlurFade inView delay={0.08} className={cn('col-start-2 pt-2 md:col-start-3 md:row-start-1 md:pt-0', isLast ? 'pb-2' : 'pb-10')}>
-                <h4 className='text-xl font-bold tracking-tight md:text-2xl'>{item.organization}</h4>
-                <p className='text-muted-foreground mt-1'>
-                  <span className='text-foreground font-semibold'>{item.position}</span>
-                  {item.location && <span>, {item.location}</span>}
-                </p>
-                {item.description && (
-                  <article className='text-muted-foreground mt-4 max-w-3xl space-y-3 leading-relaxed'>
-                    <RichText content={item.description} />
-                  </article>
-                )}
-              </BlurFade>
-            </li>
-          )
-        })}
+        {docs?.map((item, idx, all) => (
+          <Entry key={item.id} item={item} isFirst={idx === 0} isLast={idx === all.length - 1} />
+        ))}
       </ol>
     </AsyncState>
+  )
+}
+
+// Entrance, once per entry: the dot pops and its line draws down, the dates slide in, the company name rises word by word,
+// then the role and each paragraph or bullet follow
+const Entry = ({ item, isFirst, isLast }: { item: FranzWorkExperience; isFirst: boolean; isLast: boolean }) => {
+  const ref = useRef<HTMLLIElement>(null)
+
+  useReveal(ref, el => {
+    const tl = createTimeline({ autoplay: false, defaults: { ease: 'outQuart' } })
+      .add(el.querySelector('.exp-dot')!, { scale: [0, 1], duration: 600, ease: 'outBack' }, 0)
+      .add(el.querySelectorAll('.exp-dates > *'), { opacity: [0, 1], translateX: [-14, 0], duration: 700, delay: stagger(80) }, 100)
+      .add(el.querySelectorAll('.word'), { translateY: ['110%', '0%'], duration: 1000, delay: stagger(45), ease: 'outExpo' }, 150)
+      .add(el.querySelectorAll('.exp-role, .exp-body > div:not(:has(li)), .exp-body li'), { opacity: [0, 1], translateY: [14, 0], duration: 700, delay: stagger(60) }, 400)
+    // Clipped, not scaled: useTimelineProgress measures the track's height
+    if (!isLast) tl.add(el.querySelector('.exp-track')!, { clipPath: ['inset(0% 0% 100% 0%)', 'inset(0% 0% 0% 0%)'], duration: 1200, ease: 'inOutQuart' }, 100)
+    return tl
+  })
+
+  return (
+    <li ref={ref} id={`exp-${item.id}`} className='grid scroll-mt-6 grid-cols-[1.5rem_1fr] gap-x-4 md:grid-cols-[12rem_1.5rem_1fr] md:gap-x-6'>
+      {/* Dates: own column on desktop, above the title on mobile */}
+      <div className='exp-dates text-muted-foreground col-start-2 pt-1 font-mono text-sm md:col-start-1 md:row-start-1 md:text-right'>
+        <p className='text-foreground whitespace-nowrap'>{range(item)}</p>
+        <p className='mt-0.5 text-xs'>{duration(item.startDate, endOf(item))}</p>
+      </div>
+
+      {/* Rail */}
+      <div className='relative col-start-1 row-span-2 row-start-1 flex justify-center md:col-start-2'>
+        {!isLast && (
+          <span aria-hidden className='exp-track bg-border absolute top-4 bottom-0 w-0.5'>
+            <span data-rail-fill className='bg-signal absolute inset-0 origin-top' style={{ transform: 'scaleY(0)' }} />
+          </span>
+        )}
+        <span
+          aria-hidden
+          data-rail-dot={isFirst ? undefined : ''}
+          className={cn(
+            'exp-dot relative mt-1.5 size-3 rounded-full border-2',
+            isFirst ? 'bg-signal border-signal ring-signal/25 ring-4' : 'bg-content-background border-muted-foreground/60 data-[reached=true]:border-signal transition-colors'
+          )}
+        />
+      </div>
+
+      <div className={cn('col-start-2 pt-2 md:col-start-3 md:row-start-1 md:pt-0', isLast ? 'pb-2' : 'pb-10')}>
+        <h4 className='text-xl font-bold tracking-tight md:text-2xl'>
+          <SplitWords text={item.organization} />
+        </h4>
+        <p className='exp-role text-muted-foreground mt-1'>
+          <span className='text-foreground font-semibold'>{item.position}</span>
+          {item.location && <span>, {item.location}</span>}
+        </p>
+        {item.description && (
+          <article className='exp-body text-muted-foreground mt-4 max-w-3xl space-y-3 leading-relaxed'>
+            <RichText content={item.description} />
+          </article>
+        )}
+      </div>
+    </li>
   )
 }
 

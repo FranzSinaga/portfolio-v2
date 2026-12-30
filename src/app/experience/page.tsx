@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import BlurFade from '@/components/magicui/blur-fade'
+import { PageHeading } from '@/components/page-heading'
 import { WorkExperience } from '@/components/work-experience'
 
 export const metadata: Metadata = {
@@ -11,12 +11,8 @@ export const metadata: Metadata = {
 const ExperiencePage = () => {
   return (
     <div className='mx-auto mt-5 max-w-300'>
-      <BlurFade inView>
-        <h1 className='text-xl font-bold md:text-2xl'>Work Experiences</h1>
-      </BlurFade>
-      <BlurFade inView delay={0.2}>
-        <WorkExperience />
-      </BlurFade>
+      <PageHeading title='Work Experiences' intro="The companies I've worked for, from banking and life insurance to government procurement, and what I worked on at each one." />
+      <WorkExperience />
     </div>
   )
 }

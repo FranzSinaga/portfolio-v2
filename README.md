@@ -29,7 +29,7 @@ pnpm dev               # http://localhost:3000
 | `pnpm format:check` | Check formatting with Prettier              |
 | `pnpm format:fix`   | Format the codebase with Prettier           |
 
-Run `pnpm exec tsc --noEmit`, `pnpm lint`, and `pnpm format:check` before pushing — CI runs the same checks and stops the deploy if any of them fail.
+Run `pnpm exec tsc --noEmit`, `pnpm lint`, and `pnpm format:check` before tagging a release — CI runs the same checks and stops the deploy if any of them fail.
 
 ## Content
 
@@ -54,14 +54,18 @@ src/
 
 ## Deployment
 
-Every push to `master` triggers a Drone CI pipeline (`.drone.yml`, `type: ssh`) that runs directly on the VPS:
+Pushing a `v*` tag triggers a Drone CI pipeline (`.drone.yml`, `type: ssh`) that runs directly on the VPS. Pushes to `master` do not deploy.
 
-1. **Checkout & Pull** — pull the latest `master`
+```bash
+git tag v2.4.0 && git push origin v2.4.0
+```
+
+1. **Checkout Tag** — fetch the pushed tag and check it out
 2. **Verify** — typecheck, lint, and format check in a `node:20-alpine` container
 3. **Build** — `docker compose build --no-cache` while the current container keeps serving
 4. **Deploy** — `docker compose up -d` swaps in the new container
 5. **Cleanup** — `docker system prune -f`
 
-If any step fails, the deploy stops and the running site stays up.
+If any step fails, the deploy stops and the running site stays up. To roll back, restart the build of an older tag in Drone (only tags created after this pipeline was added).
 
 Required Drone secrets: `DEPLOY_HOST`, `DEPLOY_USERNAME`, `DEPLOY_SSH_KEY`, and `APP_DIR` (absolute path to the project on the VPS). The VPS needs Docker with Compose v2 (`docker compose`); the legacy `docker-compose` v1 binary fails when recreating containers.

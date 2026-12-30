@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { IconPlus } from '@tabler/icons-react'
 
-import BlurFade from '@/components/magicui/blur-fade'
 import { IndexRow } from '@/components/index-row'
+import { PageHeading } from '@/components/page-heading'
+import { SplitWords } from '@/components/split-words'
 import { Button } from '@/components/ui/button'
 
+import { Reveal } from './components/reveal'
 import { WeightSpecimen } from './components/weight-specimen'
 
 export const metadata: Metadata = {
@@ -55,8 +57,10 @@ const RADII = [
 
 const MOTION = [
   { term: 'Intro', value: 'About 2s, once per full load: the cursor blinks, the name rises, the panel lifts.' },
-  { term: 'Home name', value: '1.4s weight sweep from 200 to 800.' },
-  { term: 'Page content', value: '400ms blur and fade as each block enters the viewport.' },
+  { term: 'Home name', value: 'Each letter sweeps from weight 200 to 800 in turn, then thins and turns coral near the pointer. The subtitle does the same.' },
+  { term: 'Home wave', value: 'The 👋 sends a coral ring through the dot grid, the name, the subtitle and the buttons. Click or tap the hero for another.' },
+  { term: 'Index rows', value: 'Once per row: the top rule draws left to right, the heading follows, then the content plays its own entrance.' },
+  { term: 'Page titles', value: 'The title rises word by word, then the line under it fades in.' },
   { term: 'Menu', value: '350ms outCubic slide of the active highlight between items.' },
   { term: 'Theme switch', value: 'A circular reveal from the switch.' }
 ]
@@ -64,29 +68,29 @@ const MOTION = [
 const DesignSystemPage = () => {
   return (
     <div className='mx-auto mt-5 max-w-300 pb-6'>
-      <BlurFade inView>
-        <h1 className='text-xl font-bold md:text-2xl'>Design system</h1>
-        <p className='text-muted-foreground mt-2 max-w-prose'>
-          The type, colors and components this site is built with. Everything below uses the real tokens, so switch the theme to see both versions.
-        </p>
-        <div className='mt-12 mb-16 md:mt-16 md:mb-20'>
-          <WeightSpecimen />
-        </div>
-      </BlurFade>
+      <PageHeading
+        title='Design system'
+        intro='The type, colors and components this site is built with. Everything below uses the real tokens, so switch the theme to see both versions.'
+      />
+      <div className='mt-12 mb-16 md:mt-16 md:mb-20'>
+        <WeightSpecimen />
+      </div>
 
       <IndexRow title='Type' description='One variable family, Bricolage Grotesque, for everything you read.'>
         <dl className='divide-y border-b'>
           {TYPE_SCALE.map(t => (
-            <div key={t.name} className='grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline'>
+            <Reveal effect='sample' key={t.name} className='grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline'>
               <dt className='text-sm'>
                 <span className='font-semibold'>{t.name}</span>
                 <span className='text-muted-foreground block tabular-nums'>{t.size}</span>
               </dt>
-              <dd className={`${t.className} min-w-0 break-words`}>{t.sample}</dd>
-            </div>
+              <dd className={`${t.className} min-w-0 break-words`}>
+                <SplitWords text={t.sample} />
+              </dd>
+            </Reveal>
           ))}
         </dl>
-        <dl className='mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4'>
+        <Reveal as='dl' effect='weights' className='mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4'>
           {WEIGHTS.map(w => (
             <div key={w.term}>
               <dt className='text-muted-foreground text-sm'>{w.term}</dt>
@@ -95,7 +99,7 @@ const DesignSystemPage = () => {
               </dd>
             </div>
           ))}
-        </dl>
+        </Reveal>
         <p className='text-muted-foreground mt-10 max-w-prose text-sm'>
           <b>Geist Mono</b> appears only in the shell chrome: the menu and the status bar. <span className='font-mono text-xs'>Like this.</span>
         </p>
@@ -104,10 +108,10 @@ const DesignSystemPage = () => {
       <IndexRow title='Color' description='Sage and ink in light, neutral near-black in dark, with coral as the single accent.'>
         <ul className='grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'>
           {COLORS.map(c => (
-            <li key={c.token}>
-              <div className='flex h-20 overflow-hidden rounded-lg border'>
-                <span className='flex-1' style={{ background: c.light }} />
-                <span className='flex-1' style={{ background: c.dark }} />
+            <Reveal as='li' effect='swatch' key={c.token}>
+              <div className='swatch flex h-20 overflow-hidden rounded-lg border'>
+                <span className='flex-1 origin-left' style={{ background: c.light }} />
+                <span className='flex-1 origin-right' style={{ background: c.dark }} />
               </div>
               <p className='mt-3 font-semibold'>{c.name}</p>
               <p className='text-muted-foreground text-sm'>{c.role}</p>
@@ -115,7 +119,7 @@ const DesignSystemPage = () => {
                 Light {c.light}, dark {c.dark}
               </p>
               <code className='text-muted-foreground mt-1 block font-mono text-xs'>{c.token}</code>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </IndexRow>
@@ -124,15 +128,15 @@ const DesignSystemPage = () => {
         <div className='space-y-12'>
           <div>
             <h4 className='text-base font-semibold md:text-base'>Buttons</h4>
-            <div className='mt-4 flex flex-wrap gap-3'>
+            <Reveal effect='pop' className='mt-4 flex flex-wrap gap-3'>
               <Button>Save changes</Button>
               <Button variant='secondary'>Cancel</Button>
               <Button variant='outline'>View source</Button>
               <Button variant='ghost'>Skip</Button>
               <Button variant='link'>Read more</Button>
               <Button variant='destructive'>Delete post</Button>
-            </div>
-            <div className='mt-4 flex flex-wrap items-center gap-3'>
+            </Reveal>
+            <Reveal effect='pop' className='mt-4 flex flex-wrap items-center gap-3'>
               <Button size='lg'>Large</Button>
               <Button>Default</Button>
               <Button size='sm'>Small</Button>
@@ -140,11 +144,11 @@ const DesignSystemPage = () => {
               <Button size='icon' aria-label='Add'>
                 <IconPlus />
               </Button>
-            </div>
+            </Reveal>
             <p className='text-muted-foreground mt-4 text-sm'>Press Tab to move through them: focus is a 2px coral ring, offset by 2px.</p>
           </div>
 
-          <div className='grid gap-12 sm:grid-cols-3'>
+          <Reveal effect='rise' className='grid gap-12 sm:grid-cols-3'>
             <div>
               <h4 className='text-base font-semibold md:text-base'>Link</h4>
               <a href='/experience' className='decoration-signal/50 hover:decoration-signal mt-4 inline-block font-semibold underline underline-offset-4 transition-colors'>
@@ -169,12 +173,12 @@ const DesignSystemPage = () => {
                 <div aria-hidden className='shimmer h-4 w-2/3 rounded' />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </IndexRow>
 
       <IndexRow title='Shape and motion' description='Soft corners and a few deliberate movements. All motion turns off with reduced motion.'>
-        <ul className='grid grid-cols-2 gap-6 sm:grid-cols-4'>
+        <Reveal as='ul' effect='pop' className='grid grid-cols-2 gap-6 sm:grid-cols-4'>
           {RADII.map(r => (
             <li key={r.name}>
               <div className={`bg-muted aspect-square w-full max-w-24 border ${r.className}`} />
@@ -182,15 +186,15 @@ const DesignSystemPage = () => {
               <p className='text-muted-foreground text-sm'>{r.value}</p>
             </li>
           ))}
-        </ul>
-        <dl className='mt-12 divide-y border-y'>
+        </Reveal>
+        <Reveal as='dl' effect='rise' className='mt-12 divide-y border-y'>
           {MOTION.map(m => (
             <div key={m.term} className='grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]'>
               <dt className='text-sm font-semibold'>{m.term}</dt>
               <dd className='text-muted-foreground text-sm'>{m.value}</dd>
             </div>
           ))}
-        </dl>
+        </Reveal>
       </IndexRow>
     </div>
   )

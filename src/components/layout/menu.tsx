@@ -106,7 +106,7 @@ export const ThemeSwitch = ({ selectedTheme, setSelectedTheme, className }: Pick
   )
 }
 
-// Latest GitHub release, sized to sit beside the theme switch
+// Latest GitHub release, shown in the bottom status bar
 export const ReleaseLink = ({ release }: { release: Release }) => (
   <a
     target='_blank'

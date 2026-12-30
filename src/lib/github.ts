@@ -4,7 +4,7 @@ export interface Release {
 }
 
 // Latest GitHub release, fetched on the server and cached for an hour (ISR), so visitors never call the GitHub API.
-// Returns null when GitHub can't be reached; the status bar then shows only the branch.
+// Returns null when GitHub can't be reached; the status bar then leaves the version out.
 export async function getLatestRelease(): Promise<Release | null> {
   try {
     const res = await fetch('https://api.github.com/repos/FranzSinaga/portfolio-v2/releases/latest', {

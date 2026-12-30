@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useSmoothScroll, useTheme } from '@/hooks'
 import { CommandMenuProvider } from '@/context/command-menu-context'
 
-import MenuList, { ReleaseLink, ThemeSwitch } from '@/components/layout/menu'
+import MenuList from '@/components/layout/menu'
 import BottomSection from '@/components/bottom-section'
 import { Intro } from '@/components/intro'
 import { CommandMenu } from '@/components/command-menu'
@@ -55,16 +55,7 @@ const PageWrapper = ({
             {/* END MOBILE SIDEBAR */}
             {/* DESKTOP SIDEBAR MENU */}
             <aside id='desktop-sidebar' className='bg-background hidden w-[20dvw] px-5 pt-5 pb-1.5 font-mono lg:block'>
-              <MenuList
-                selectedTheme={selectedTheme ?? 'dark'}
-                setSelectedTheme={switchTheme}
-                bottom={
-                  <div className='flex items-center justify-between gap-x-2'>
-                    <ThemeSwitch selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} />
-                    {release && <ReleaseLink release={release} />}
-                  </div>
-                }
-              />
+              <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} />
             </aside>
             {/* END DESKTOP SIDEBAR MENU */}
 
@@ -87,7 +78,7 @@ const PageWrapper = ({
                 {children}
               </div>
               <CommandMenuProvider>
-                <BottomSection />
+                <BottomSection release={release} />
                 <CommandMenu />
               </CommandMenuProvider>
             </main>

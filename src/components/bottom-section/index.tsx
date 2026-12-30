@@ -2,14 +2,16 @@ import { useCommandMenuContext } from '@/context/command-menu-context'
 
 import ShowDateTime from './date-time'
 import { getOS } from '@/lib'
-import { IconCommand, IconGitBranch, IconSearch } from '@tabler/icons-react'
+import { ReleaseLink } from '@/components/layout/menu'
+import type { Release } from '@/lib/github'
+import { IconCommand, IconSearch } from '@tabler/icons-react'
 
 // Status bar items are pills (the date stays plain); only the ones you can click get a hover state
-// Same pill as the release version in the sidebar
+// Same pill as ReleaseLink
 const pill = 'bg-muted flex h-8 items-center gap-1.5 rounded-full border px-3'
 const pillAction = `${pill} hover:text-foreground cursor-pointer transition-colors`
 
-const BottomSection = () => {
+const BottomSection = ({ release }: { release: Release | null }) => {
   const { setIsOpen } = useCommandMenuContext()
 
   return (
@@ -38,10 +40,7 @@ const BottomSection = () => {
               </span>
             </button>
 
-            <a target='_blank' rel='noopener noreferrer' href='https://github.com/FranzSinaga/portfolio-v2' className={pillAction}>
-              <IconGitBranch size={14} className='text-signal-ink' />
-              <p className='text-xs font-semibold'>master</p>
-            </a>
+            {release && <ReleaseLink release={release} />}
             <div className='border-l pl-2'>
               <ShowDateTime />
             </div>

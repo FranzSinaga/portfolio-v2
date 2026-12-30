@@ -36,11 +36,15 @@ export const StackGrid = ({ className }: { className?: string }) => (
   <ul className={cn('grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3', className)}>
     {STACK.map(e => (
       <li key={e.title} className='group flex items-center gap-x-3'>
-        <span aria-hidden className='text-muted-foreground group-hover:text-signal flex size-10 shrink-0 items-center justify-center rounded-lg border transition-colors'>
+        {/* No transition on `transform`: the home entrance animates it from JS */}
+        <span
+          aria-hidden
+          className='text-muted-foreground group-hover:text-signal group-hover:border-signal group-hover:bg-signal/10 flex size-10 shrink-0 items-center justify-center rounded-lg border transition-[color,border-color,background-color,scale,rotate] duration-200 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6'
+        >
           {e.icon}
         </span>
         <span className='min-w-0'>
-          <span className='block truncate text-sm font-semibold'>{e.title}</span>
+          <span className='group-hover:text-signal-ink block truncate text-sm font-semibold transition-colors duration-200'>{e.title}</span>
           <span className='text-muted-foreground block truncate text-xs'>{e.description}</span>
         </span>
       </li>

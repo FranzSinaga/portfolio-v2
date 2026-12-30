@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { PageHeading } from '@/components/page-heading'
 import { BlogList, GetBlogs } from '@/components/payload-blogs'
 import { getPublishedPosts } from '@/lib/blog'
 
@@ -15,10 +16,7 @@ export default async function BlogPage() {
   return (
     <div className='mx-auto max-w-[1200px]'>
       <div className='mx-auto max-w-4xl py-8 md:px-4'>
-        <div className='mb-3'>
-          <h1 className='text-xl font-bold md:text-2xl'>Blogs</h1>
-          <p className='text-muted-foreground mt-1'>{"This is where I share everything I'm learning."}</p>
-        </div>
+        <PageHeading title='Blogs' intro="This is where I share everything I'm learning." />
         {posts ? <BlogList docs={posts} /> : <GetBlogs />}
       </div>
     </div>

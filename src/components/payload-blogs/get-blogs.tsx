@@ -1,10 +1,14 @@
 'use client'
+import { useRef } from 'react'
 import useSWR from 'swr'
 import Link from 'next/link'
+import { createTimeline, stagger } from 'animejs'
+
+import { useReveal } from '@/hooks'
 import { fetcher, PAYLOAD_API_URL, truncate } from '@/lib'
 
-import BlurFade from '../magicui/blur-fade'
 import { AsyncState } from '../async-state'
+import { SplitWords } from '../split-words'
 
 interface Res {
   docs: Array<{
@@ -45,30 +49,43 @@ export const GetBlogs = () => {
 }
 
 // Also rendered on the server by the blogs page (see src/lib/blog.ts)
-export const BlogList = ({ docs }: { docs: Res['docs'] }) => (
-  <ul className='mt-6 border-t'>
-    {docs.length ? (
-      docs.map((item, key) => (
-        <li key={item.id} className='border-b'>
-          <BlurFade delay={0.25 + key * 0.05} inView>
-            <Link href={`/blogs/${item.slug}`} className='group block py-5 text-base'>
-              <div className='flex w-full items-center justify-between gap-x-2'>
-                <p className='group-hover:text-signal-ink text-xl font-semibold tracking-tight transition-colors'>{item.title}</p>
-                {/* <p className='mt-0.5 flex items-center gap-x-1 text-xs'>
-                <IconCalendar size={15} />
-                {dayjs(item.updatedAt).format('DD MMMM YYYY, HH:mm')}
-              </p> */}
-              </div>
-              {item.excerpt && <p className='text-muted-foreground mt-1.5 text-sm leading-relaxed'>{truncate(item.excerpt, 210)}</p>}
-            </Link>
-          </BlurFade>
-        </li>
-      ))
-    ) : (
-      <p className='text-muted-foreground py-5'>No posts published yet.</p>
-    )}
-  </ul>
-)
+export const BlogList = ({ docs }: { docs: Res['docs'] }) =>
+  docs.length ? (
+    <ul className='mt-6'>
+      {docs.map((item, idx) => (
+        <PostRow key={item.id} post={item} index={idx} />
+      ))}
+    </ul>
+  ) : (
+    <p className='text-muted-foreground mt-6 border-y py-5'>No posts published yet.</p>
+  )
+
+// Entrance: the row's rules draw left to right, the title rises word by word, then the excerpt follows
+const PostRow = ({ post, index }: { post: Res['docs'][number]; index: number }) => {
+  const ref = useRef<HTMLLIElement>(null)
+
+  useReveal(ref, el => {
+    // Rows on screen together follow each other; capped so a long list doesn't lag behind the scroll
+    const tl = createTimeline({ autoplay: false, delay: Math.min(index, 4) * 120, defaults: { ease: 'outQuart' } })
+      .add(el.querySelectorAll('.post-rule'), { scaleX: [0, 1], duration: 1100, ease: 'inOutQuart' }, 0)
+      .add(el.querySelectorAll('.word'), { translateY: ['110%', '0%'], duration: 1000, delay: stagger(45), ease: 'outExpo' }, 200)
+    if (post.excerpt) tl.add(el.querySelector('.post-excerpt')!, { opacity: [0, 1], translateY: [12, 0], duration: 700 }, 450)
+    return tl
+  })
+
+  return (
+    <li ref={ref} className='relative pb-px first:pt-px'>
+      {index === 0 && <span aria-hidden className='post-rule bg-border absolute inset-x-0 top-0 h-px origin-left' />}
+      <Link href={`/blogs/${post.slug}`} className='group block py-5 text-base'>
+        <p className='group-hover:text-signal-ink text-xl font-semibold tracking-tight transition-colors'>
+          <SplitWords text={post.title} />
+        </p>
+        {post.excerpt && <p className='post-excerpt text-muted-foreground mt-1.5 text-sm leading-relaxed'>{truncate(post.excerpt, 210)}</p>}
+      </Link>
+      <span aria-hidden className='post-rule bg-border absolute inset-x-0 bottom-0 h-px origin-left' />
+    </li>
+  )
+}
 
 // Same shape as the list: title + two excerpt lines per row
 const BlogListSkeleton = () => (

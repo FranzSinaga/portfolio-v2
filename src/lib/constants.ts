@@ -59,6 +59,7 @@ export const PROJECTS_LIST: Project[] = [
   },
   {
     image: '/projects/payload-cms.png',
+    imageLight: '/projects/payload-cms-light.png',
     description:
       'Fully customized, self-hosted Payload 3 headless CMS that serves content for multiple independent sites, with a customized admin panel, Lexical rich-text blocks, and Postgres migrations',
     title: 'Payload Headless CMS',
@@ -82,9 +83,10 @@ export const PROJECTS_LIST: Project[] = [
   },
   {
     image: '/projects/portfolio-margaretta.png',
-    description: 'Building high performance and great user experience portofolio for client using shadcn/ui and Magic UI components',
+    description:
+      'Portfolio website for a quality assurance and technical writing professional, with an ink-on-paper look, an animated intro, and work experience, courses and projects managed in Payload CMS',
     title: 'Web Portfolio',
-    stacks: ['Remix', 'Tailwind CSS']
+    stacks: ['React Router', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Payload CMS']
   },
   {
     image: '/projects/portfolio-v1.png',

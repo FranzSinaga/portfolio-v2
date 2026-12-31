@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { createTimeline, stagger, steps } from 'animejs'
 
-interface IntroProps {
+export interface IntroProps {
   /** Called when the site should mount underneath (just before the intro lifts away) */
   onReveal: () => void
   /** Called when the intro has fully left the screen */

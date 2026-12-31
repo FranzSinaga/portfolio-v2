@@ -364,6 +364,17 @@
 .cursor-blink {
   animation: cursor-blink 1.1s steps(1) infinite;
 }
+/* New Year firework, centred on its left/top: two rings of nine sparks (a dashed circle's short, thick
+   dashes, offset so none falls on the seam) in the text colour */
+.firework {
+  position: absolute;
+  width: var(--size, 44vmin);
+  aspect-ratio: 1;
+  margin: calc(var(--size, 44vmin) / -2);
+  background: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -22 44 44' fill='none' stroke='%23000' stroke-width='3'%3E%3Ccircle r='19.5' pathLength='9' stroke-dasharray='.03 .97' stroke-dashoffset='-.5'/%3E%3Ccircle r='12.5' pathLength='9' stroke-dasharray='.045 .955' stroke-dashoffset='-.5' transform='rotate(20)'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
 @media (prefers-reduced-motion: reduce) {
   .name-lens [data-letter],
   .wave,

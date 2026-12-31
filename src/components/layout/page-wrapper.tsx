@@ -3,12 +3,13 @@ import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { useSmoothScroll, useTheme } from '@/hooks'
+import { motionMs, useSmoothScroll, useTheme } from '@/hooks'
 import { CommandMenuProvider } from '@/context/command-menu-context'
 
 import MenuList from '@/components/layout/menu'
 import BottomSection from '@/components/bottom-section'
 import { Intro } from '@/components/intro'
+import { NewYearIntro } from '@/components/new-year-intro'
 import { PanelLights, StringLights } from '@/components/string-lights'
 import { CommandMenu } from '@/components/command-menu'
 import { MobileSidebar } from '@/components/layout/mobile-sidebar'
@@ -34,6 +35,14 @@ const PageWrapper = ({
   React.useEffect(() => {
     setIntro(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'play')
   }, [])
+
+  // Every switch of New Year mode plays an intro over the mounted site: the New Year one going on, the usual one going off
+  const [introNewYear, setIntroNewYear] = React.useState(isNewYear)
+  if (introNewYear !== isNewYear) {
+    setIntroNewYear(isNewYear)
+    if (intro === 'reveal' || intro === 'off') setIntro(motionMs(1) ? 'reveal' : 'off')
+  }
+  const ModeIntro = isNewYear ? NewYearIntro : Intro
 
   const lenisRef = useSmoothScroll(mainRef, intro === 'reveal' || intro === 'off')
 
@@ -88,7 +97,7 @@ const PageWrapper = ({
           </div>
         </div>
       )}
-      {(intro === 'play' || intro === 'reveal') && <Intro onReveal={() => setIntro('reveal')} onDone={() => setIntro('off')} />}
+      {(intro === 'play' || intro === 'reveal') && <ModeIntro onReveal={() => setIntro('reveal')} onDone={() => setIntro('off')} />}
     </>
   )
 }

@@ -2,12 +2,16 @@
 import { useRef, useState } from 'react'
 import { animate, createTimeline, stagger } from 'animejs'
 import { IconArrowDown } from '@tabler/icons-react'
+import { useIsClient } from 'usehooks-ts'
 
 import SocialList from '@/components/social'
 import { useReveal } from '@/hooks'
 import { cn } from '@/lib'
 
+import { FIREWORK_COLORS } from '@/components/new-year-intro'
+
 import { LensWords, NameLens, useLens } from './name-lens'
+import { Salvo, YearBelow, YearInGrid } from './new-year-hero'
 
 const ROLE = 'Software Engineer'
 const PITCH = 'in Indonesia, building enterprise web apps with React, Vue and TypeScript.'
@@ -25,6 +29,19 @@ const WAVE_SPEED = 0.8 // px per ms
 const sendWave = (hero: HTMLElement, x: number, y: number) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const box = hero.getBoundingClientRect()
+
+  // New Year mode: just a firework at that point, no wave across the hero
+  if (document.documentElement.classList.contains('new-year')) {
+    const firework = document.createElement('span')
+    firework.className = `firework hero-firework ${FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)]}`
+    firework.style.left = `${x - box.left}px`
+    firework.style.top = `${y - box.top}px`
+    // Both of its animations end together
+    firework.onanimationend = () => firework.remove()
+    hero.querySelector('.hero-waves')!.append(firework)
+    return
+  }
+
   const reach = Math.hypot(Math.max(x - box.left, box.right - x), Math.max(y - box.top, box.bottom - y))
   const arrival = (el: unknown) => {
     const b = (el as Element).getBoundingClientRect()
@@ -65,6 +82,8 @@ const sendWave = (hero: HTMLElement, x: number, y: number) => {
 export const Hero = () => {
   const ref = useRef<HTMLDivElement>(null)
   const [waved, setWaved] = useState(false)
+  // The year is left out of the server HTML: a page cached before the year changes would disagree with the browser
+  const isClient = useIsClient()
   useLens(ref)
 
   useReveal(ref, el =>
@@ -96,6 +115,8 @@ export const Hero = () => {
         className='hero-grid pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.14)_1px,transparent_1px)] mask-[radial-gradient(var(--grid-r,520px)_circle_at_center,white,transparent)] bg-size-[22px_22px] bg-center'
       />
       <div aria-hidden className='hero-waves pointer-events-none absolute inset-0' />
+      {isClient && <YearInGrid />}
+      <Salvo />
       <div className='text-foreground relative flex flex-col'>
         <p className='hero-hello text-muted-foreground relative ml-1 text-lg md:text-xl'>
           <span className='-mb-[0.15em] inline-block overflow-clip pb-[0.15em]'>
@@ -114,7 +135,8 @@ export const Hero = () => {
             >
               <span aria-hidden className='bg-signal absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px]' />
               <span className='pointer-coarse:hidden'>Click</span>
-              <span className='hidden pointer-coarse:inline'>Tap</span> 👋 to wave back
+              <span className='hidden pointer-coarse:inline'>Tap</span> 👋 <span className='new-year:hidden'>to wave back</span>
+              <span className='new-year:inline hidden'>for fireworks</span>
               <span className='mt-0.5 block text-xs font-medium'>or anywhere around it</span>
             </button>
           </span>
@@ -136,6 +158,7 @@ export const Hero = () => {
         <div className='hero-social mt-8 ml-1'>
           <SocialList />
         </div>
+        {isClient && <YearBelow />}
       </div>
       <div className='hero-arrow absolute bottom-6 left-1/2 -translate-x-1/2'>
         <a href='#overview' aria-label='Scroll to overview' className='text-muted-foreground hover:text-signal block p-2 transition-colors'>

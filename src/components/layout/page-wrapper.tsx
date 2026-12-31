@@ -8,6 +8,7 @@ import { CommandMenuProvider } from '@/context/command-menu-context'
 
 import MenuList from '@/components/layout/menu'
 import BottomSection from '@/components/bottom-section'
+import { Brand } from '@/components/brand'
 import { Intro } from '@/components/intro'
 import { NewYearIntro } from '@/components/new-year-intro'
 import { PanelLights, StringLights } from '@/components/string-lights'
@@ -77,7 +78,7 @@ const PageWrapper = ({
                   <IconLayoutSidebarLeftExpand size={24} stroke={1.75} />
                 </button>
                 <Link href='/' className='text-foreground absolute left-1/2 -translate-x-1/2 font-sans text-2xl font-extrabold tracking-tight'>
-                  <span className='text-signal-ink'>_</span>franz
+                  <Brand />
                 </Link>
                 {isNewYear && <StringLights className='inset-x-0 top-full' />}
               </div>

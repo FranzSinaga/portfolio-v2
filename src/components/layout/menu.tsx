@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { animate } from 'animejs'
 import { IconMoonStars, IconSun, IconTag } from '@tabler/icons-react'
 import { MENUS_LIST, cn, isNewYearSeason } from '@/lib'
+import { Brand } from '@/components/brand'
 import { StringLights } from '@/components/string-lights'
 import { motionMs, useTheme } from '@/hooks'
 
@@ -45,7 +46,7 @@ const MenuList = ({ selectedTheme, setSelectedTheme, onClick, hideBrand, bottom 
       <div className='space-y-10'>
         {!hideBrand && (
           <Link href='/' onClick={() => onClick?.()} className='text-foreground mx-auto mt-6 block w-max font-sans text-3xl font-extrabold tracking-tight'>
-            <span className='text-signal-ink'>_</span>franz
+            <Brand />
           </Link>
         )}
         <nav aria-label='Main'>

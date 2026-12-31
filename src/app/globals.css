@@ -375,12 +375,46 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -22 44 44' fill='none' stroke='%23000' stroke-width='3'%3E%3Ccircle r='19.5' pathLength='9' stroke-dasharray='.03 .97' stroke-dashoffset='-.5'/%3E%3Ccircle r='12.5' pathLength='9' stroke-dasharray='.045 .955' stroke-dashoffset='-.5' transform='rotate(20)'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
+/* Home hero in New Year mode (new-year-hero.tsx): fireworks and the year in lit dots, both held back while an intro covers the page */
+@keyframes firework-grow {
+  from {
+    scale: 0;
+  }
+}
+@keyframes firework-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes light-on {
+  from {
+    opacity: 0;
+  }
+}
+.hero-firework {
+  --size: 34vmin;
+  animation:
+    firework-grow 1.3s cubic-bezier(0.16, 1, 0.3, 1) both,
+    firework-fade 1.3s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+.light-dot {
+  animation: light-on 0.25s steps(2) calc(0.3s + var(--i) * 45ms) backwards;
+}
+body:has(.intro-cursor) :is(.hero-firework, .light-dot) {
+  animation: none;
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .light-dot,
   .name-lens [data-letter],
   .wave,
   .shimmer,
   .cursor-blink {
     animation: none;
+  }
+  .hero-firework {
+    display: none;
   }
 }
 

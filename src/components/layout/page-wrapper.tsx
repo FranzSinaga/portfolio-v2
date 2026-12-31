@@ -54,7 +54,7 @@ const PageWrapper = ({
             <MobileSidebar open={isOpenSheet} onOpenChange={setIsOpenSheet} />
             {/* END MOBILE SIDEBAR */}
             {/* DESKTOP SIDEBAR MENU */}
-            <aside id='desktop-sidebar' className='bg-background hidden w-[20dvw] px-5 pt-5 pb-1.5 font-mono lg:block'>
+            <aside id='desktop-sidebar' className='bg-background hidden w-[clamp(16rem,20dvw,19.5rem)] shrink-0 px-5 pt-5 pb-1.5 font-mono lg:block'>
               <MenuList selectedTheme={selectedTheme ?? 'dark'} setSelectedTheme={switchTheme} />
             </aside>
             {/* END DESKTOP SIDEBAR MENU */}

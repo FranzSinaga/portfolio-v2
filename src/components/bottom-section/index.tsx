@@ -1,12 +1,11 @@
 import { useCommandMenuContext } from '@/context/command-menu-context'
 
-import ShowDateTime from './date-time'
 import { getOS } from '@/lib'
 import { ReleaseLink } from '@/components/layout/menu'
 import type { Release } from '@/lib/github'
 import { IconCommand, IconSearch } from '@tabler/icons-react'
 
-// Status bar items are pills (the date stays plain); only the ones you can click get a hover state
+// Status bar items are pills; only the ones you can click get a hover state
 // Same pill as ReleaseLink
 const pill = 'bg-muted flex h-8 items-center gap-1.5 rounded-full border px-3'
 const pillAction = `${pill} hover:text-foreground cursor-pointer transition-colors`
@@ -23,7 +22,7 @@ const BottomSection = ({ release }: { release: Release | null }) => {
               <span className='bg-signal absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 motion-reduce:animate-none'></span>
               <span className='bg-signal relative inline-flex h-2 w-2 rounded-full'></span>
             </span>
-            <p className='text-xs font-semibold'>All systems normal</p>
+            <p className='text-xs font-semibold'>Available for work</p>
           </div>
 
           <div className='flex items-center justify-between gap-2'>
@@ -41,9 +40,6 @@ const BottomSection = ({ release }: { release: Release | null }) => {
             </button>
 
             {release && <ReleaseLink release={release} />}
-            <div className='border-l pl-2'>
-              <ShowDateTime />
-            </div>
           </div>
         </div>
       </div>

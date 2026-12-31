@@ -6,10 +6,10 @@ import { startProgress } from '@/components/top-progress'
 
 import { useCommandMenuContext } from '@/context/command-menu-context'
 import { motionMs, useTheme, useHandleOpen, usePresence } from '@/hooks'
-import { MENUS_LIST, THEMES_LIST } from '@/lib'
+import { MENUS_LIST, THEMES_LIST, isNewYearSeason } from '@/lib'
 
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './ui/command'
-import { IconSearch } from '@tabler/icons-react'
+import { IconConfetti, IconSearch } from '@tabler/icons-react'
 
 export const CommandMenu = () => {
   const { push } = useRouter()
@@ -17,7 +17,7 @@ export const CommandMenu = () => {
   const { isOpen: open, setIsOpen: setOpen } = useCommandMenuContext()
 
   const { isOpen, setIsOpen, ref } = useHandleOpen<HTMLDivElement>(open)
-  const { switchTheme, selectedTheme } = useTheme()
+  const { switchTheme, selectedTheme, isNewYear, toggleNewYear } = useTheme()
   const listRef = React.useRef<HTMLDivElement | null>(null)
   const backdropRef = React.useRef<HTMLDivElement>(null)
   const mounted = usePresence(open && isOpen, show =>
@@ -106,6 +106,20 @@ export const CommandMenu = () => {
                       </div>
                     </CommandItem>
                   ))}
+                  {isNewYearSeason() && (
+                    <CommandItem
+                      value='new-year'
+                      onSelect={() => {
+                        setOpen(false)
+                        toggleNewYear()
+                      }}
+                    >
+                      <div className='flex items-center gap-2 px-2 py-1'>
+                        <IconConfetti />
+                        <p className='text-sm'>Turn {isNewYear ? 'off' : 'on'} New Year mode</p>
+                      </div>
+                    </CommandItem>
+                  )}
                 </CommandGroup>
               </CommandList>
             </Command>

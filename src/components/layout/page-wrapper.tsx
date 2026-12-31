@@ -9,6 +9,7 @@ import { CommandMenuProvider } from '@/context/command-menu-context'
 import MenuList from '@/components/layout/menu'
 import BottomSection from '@/components/bottom-section'
 import { Intro } from '@/components/intro'
+import { PanelLights, StringLights } from '@/components/string-lights'
 import { CommandMenu } from '@/components/command-menu'
 import { MobileSidebar } from '@/components/layout/mobile-sidebar'
 import { IconLayoutSidebarLeftExpand } from '@tabler/icons-react'
@@ -22,7 +23,7 @@ const PageWrapper = ({
   release: Release | null
 }>) => {
   const pathname = usePathname()
-  const { isLoading, selectedTheme, switchTheme } = useTheme()
+  const { isLoading, selectedTheme, switchTheme, isNewYear } = useTheme()
   const [isOpenSheet, setIsOpenSheet] = React.useState(false)
 
   const mainRef = React.useRef<HTMLDivElement | null>(null)
@@ -59,7 +60,8 @@ const PageWrapper = ({
             </aside>
             {/* END DESKTOP SIDEBAR MENU */}
 
-            <main className='bg-content-background w-full min-w-0 rounded-t-[20px] lg:mt-5 lg:mr-5 lg:flex lg:h-[calc(100%-1.25rem)] lg:flex-col lg:border-x lg:border-t lg:shadow-[0_-1px_0_0_hsl(var(--foreground)/0.04),0_24px_60px_-30px_hsl(var(--foreground)/0.25)]'>
+            <main className='bg-content-background relative w-full min-w-0 rounded-t-[20px] lg:mt-5 lg:mr-5 lg:flex lg:h-[calc(100%-1.25rem)] lg:flex-col lg:border-x lg:border-t lg:shadow-[0_-1px_0_0_hsl(var(--foreground)/0.04),0_24px_60px_-30px_hsl(var(--foreground)/0.25)]'>
+              {isNewYear && <PanelLights />}
               {/* MOBILE SHEET MENU */}
               <div id='mobile-sidebar' className='bg-content-background/85 sticky top-0 z-10 flex h-14 items-center border-b backdrop-blur-md lg:hidden'>
                 <button type='button' aria-label='Open menu' onClick={() => setIsOpenSheet(true)} className='text-foreground ml-2 cursor-pointer px-3 py-2.5'>
@@ -68,6 +70,7 @@ const PageWrapper = ({
                 <Link href='/' className='text-foreground absolute left-1/2 -translate-x-1/2 font-sans text-2xl font-extrabold tracking-tight'>
                   <span className='text-signal-ink'>_</span>franz
                 </Link>
+                {isNewYear && <StringLights className='inset-x-0 top-full' />}
               </div>
               {/* END MOBILE SHEET MENU */}
 

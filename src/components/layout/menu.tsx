@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { animate } from 'animejs'
 import { IconMoonStars, IconSun, IconTag } from '@tabler/icons-react'
-import { MENUS_LIST, cn } from '@/lib'
-import { motionMs } from '@/hooks'
+import { MENUS_LIST, cn, isNewYearSeason } from '@/lib'
+import { StringLights } from '@/components/string-lights'
+import { motionMs, useTheme } from '@/hooks'
 
 import { Theme } from '@/types/theme.type'
 import type { ThemeOrigin } from '@/hooks/use-theme'
@@ -78,12 +79,44 @@ const MenuList = ({ selectedTheme, setSelectedTheme, onClick, hideBrand, bottom 
         </nav>
       </div>
 
-      {bottom ?? <ThemeSwitch selectedTheme={selectedTheme} setSelectedTheme={setSelectedTheme} className='self-start' />}
+      <div className='mt-6 flex flex-col items-start gap-y-4'>
+        {bottom ?? <ThemeSwitch selectedTheme={selectedTheme} setSelectedTheme={setSelectedTheme} />}
+        {isNewYearSeason() && <NewYearSwitch />}
+      </div>
     </div>
   )
 }
 
-export const ThemeSwitch = ({ selectedTheme, setSelectedTheme, className }: Pick<Props, 'selectedTheme' | 'setSelectedTheme'> & { className?: string }) => {
+// Centre of a pressed control, where the new look is revealed from (works for keyboard presses too)
+const centreOf = (el: HTMLElement): ThemeOrigin => {
+  const r = el.getBoundingClientRect()
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+}
+
+// Labelled switch with its own string of lights: unlit when off, lit on hover as a preview, twinkling when on
+const NewYearSwitch = () => {
+  const { isNewYear, toggleNewYear } = useTheme()
+  return (
+    <button
+      type='button'
+      role='switch'
+      aria-checked={isNewYear}
+      onClick={e => toggleNewYear(centreOf(e.currentTarget))}
+      className='group bg-muted text-foreground relative flex w-full cursor-pointer items-center justify-between gap-x-2 rounded-b-lg border px-3 pt-7 pb-2.5 text-xs font-semibold'
+    >
+      <StringLights off={!isNewYear} className='-inset-x-px -top-px' />
+      <span className='whitespace-nowrap'>New Year mode</span>
+      <span
+        aria-hidden
+        className={cn('flex h-5 w-9 shrink-0 items-center rounded-full border px-0.5 transition-colors', isNewYear ? 'bg-signal border-signal' : 'border-muted-foreground')}
+      >
+        <span className={cn('size-3.5 rounded-full transition motion-reduce:transition-none', isNewYear ? 'translate-x-4 bg-[#161618]' : 'bg-muted-foreground')} />
+      </span>
+    </button>
+  )
+}
+
+export const ThemeSwitch = ({ selectedTheme, setSelectedTheme }: Pick<Props, 'selectedTheme' | 'setSelectedTheme'>) => {
   const isDark = selectedTheme === 'dark'
   if (!selectedTheme) return null
   return (
@@ -92,12 +125,8 @@ export const ThemeSwitch = ({ selectedTheme, setSelectedTheme, className }: Pick
       role='switch'
       aria-checked={isDark}
       aria-label='Dark mode'
-      onClick={e => {
-        // Reveal the new theme from the centre of the switch (works for keyboard presses too)
-        const r = e.currentTarget.getBoundingClientRect()
-        setSelectedTheme(isDark ? 'light' : 'dark', { x: r.left + r.width / 2, y: r.top + r.height / 2 })
-      }}
-      className={cn('bg-muted relative flex h-8 w-16 shrink-0 cursor-pointer items-center justify-between rounded-full border px-[7px]', className)}
+      onClick={e => setSelectedTheme(isDark ? 'light' : 'dark', centreOf(e.currentTarget))}
+      className='bg-muted relative flex h-8 w-16 shrink-0 cursor-pointer items-center justify-between rounded-full border px-[7px]'
     >
       <span className={cn('bg-signal absolute top-[3px] left-[3px] size-6 rounded-full transition-transform motion-reduce:transition-none', isDark && 'translate-x-8')} />
       <IconSun size={16} className={cn('relative transition-colors', isDark ? 'text-muted-foreground' : 'text-[#161618]')} />

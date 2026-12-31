@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant new-year (&:where(.new-year, .new-year *));
 
 @theme {
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -181,6 +182,40 @@
     --popover-foreground: var(--foreground);
     --input: var(--border);
     --ring: var(--signal-ink);
+  }
+
+  /* New Year mode (see applyClasses in use-theme.ts), light: winter-morning blue & gold */
+  .new-year {
+    --content-background: 220 50% 98%;
+    --background: 221 40% 90%;
+    --foreground: 228 42% 14%;
+
+    --signal: 40 96% 60%;
+    --signal-ink: 28 92% 31%; /* deep amber as text on light */
+
+    --muted: 221 38% 93%;
+    --muted-foreground: 225 18% 40%;
+
+    --accent: 221 38% 91%;
+
+    --border: 221 28% 80%;
+  }
+
+  /* New Year mode, dark: midnight blue & gold */
+  .dark.new-year {
+    --content-background: 226 36% 11%;
+    --background: 228 42% 7%;
+    --foreground: 40 40% 94%;
+
+    --signal: 40 100% 67%; /* #FFC857 gold */
+    --signal-ink: 40 100% 67%;
+
+    --muted: 226 32% 16%;
+    --muted-foreground: 225 18% 69%;
+
+    --accent: 226 32% 18%;
+
+    --border: 226 28% 21%;
   }
 }
 

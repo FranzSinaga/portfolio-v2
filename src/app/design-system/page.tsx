@@ -6,6 +6,7 @@ import { PageHeading } from '@/components/page-heading'
 import { SplitWords } from '@/components/split-words'
 import { Button } from '@/components/ui/button'
 
+import { Colors, Swap } from './components/colors'
 import { Reveal } from './components/reveal'
 import { WeightSpecimen } from './components/weight-specimen'
 
@@ -33,19 +34,6 @@ const WEIGHTS = [
   { term: 'Labels', value: '600' },
   { term: 'Headings', value: '700' },
   { term: 'Display', value: '800' }
-]
-
-// Hex values are the HSL tokens in globals.css, converted
-const COLORS = [
-  { name: 'Shell', token: '--background', role: 'Behind the framed panel', light: '#D9E2DD', dark: '#0E0E10' },
-  { name: 'Panel', token: '--content-background', role: 'The page itself', light: '#F5F7F3', dark: '#161618' },
-  { name: 'Ink', token: '--foreground', role: 'Text and primary buttons', light: '#0F241E', dark: '#EDEDED' },
-  { name: 'Muted ink', token: '--muted-foreground', role: 'Descriptions and secondary text', light: '#50685F', dark: '#9B9BA1' },
-  { name: 'Fill', token: '--muted', role: 'Skeletons, active nav and image wells', light: '#E8EEE9', dark: '#202022' },
-  { name: 'Hairline', token: '--border', role: 'Borders, dividers and inputs', light: '#BDCBC4', dark: '#29292E' },
-  { name: 'Coral', token: '--signal', role: 'The only accent: active nav, links, status, selection', light: '#EE7A5D', dark: '#EE7A5D' },
-  { name: 'Coral ink', token: '--signal-ink', role: 'Coral as text and focus ring on light', light: '#A2402A', dark: '#EE7A5D' },
-  { name: 'Danger', token: '--destructive', role: 'Destructive actions only', light: '#C32D22', dark: '#E05B52' }
 ]
 
 const RADII = [
@@ -105,23 +93,16 @@ const DesignSystemPage = () => {
         </p>
       </IndexRow>
 
-      <IndexRow title='Color' description='Sage and ink in light, neutral near-black in dark, with coral as the single accent.'>
-        <ul className='grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'>
-          {COLORS.map(c => (
-            <Reveal as='li' effect='swatch' key={c.token}>
-              <div className='swatch flex h-20 overflow-hidden rounded-lg border'>
-                <span className='flex-1 origin-left' style={{ background: c.light }} />
-                <span className='flex-1 origin-right' style={{ background: c.dark }} />
-              </div>
-              <p className='mt-3 font-semibold'>{c.name}</p>
-              <p className='text-muted-foreground text-sm'>{c.role}</p>
-              <p className='text-muted-foreground mt-2 text-sm tabular-nums'>
-                Light {c.light}, dark {c.dark}
-              </p>
-              <code className='text-muted-foreground mt-1 block font-mono text-xs'>{c.token}</code>
-            </Reveal>
-          ))}
-        </ul>
+      <IndexRow
+        title='Color'
+        description={
+          <Swap
+            usual='Sage and ink in light, neutral near-black in dark, with coral as the single accent.'
+            newYear='The New Year palette: winter blue in light, midnight blue in dark, with gold as the single accent.'
+          />
+        }
+      >
+        <Colors />
       </IndexRow>
 
       <IndexRow title='Components' description='shadcn/ui primitives, styled with the tokens above.'>
@@ -145,7 +126,9 @@ const DesignSystemPage = () => {
                 <IconPlus />
               </Button>
             </Reveal>
-            <p className='text-muted-foreground mt-4 text-sm'>Press Tab to move through them: focus is a 2px coral ring, offset by 2px.</p>
+            <p className='text-muted-foreground mt-4 text-sm'>
+              Press Tab to move through them: focus is a 2px <Swap usual='coral' newYear='gold' /> ring, offset by 2px.
+            </p>
           </div>
 
           <Reveal effect='rise' className='grid gap-12 sm:grid-cols-3'>

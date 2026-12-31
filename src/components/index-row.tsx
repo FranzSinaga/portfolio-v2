@@ -7,7 +7,7 @@ import { useReveal } from '@/hooks'
 
 interface IndexRowProps {
   title: string
-  description: string
+  description: React.ReactNode
   link?: { href: string; label: string; external?: boolean }
   children: React.ReactNode
 }

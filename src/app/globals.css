@@ -124,8 +124,10 @@
 }
 
 @layer base {
-  /* Light: sage & coral; dark: neutral near-black & coral. Coral (--signal) is the only accent: active nav, links, focus, status. */
-  :root {
+  /* Light: sage & coral; dark: neutral near-black & coral. Coral (--signal) is the only accent: active nav, links, focus, status.
+     `.light` and `.dark` also work on an element inside the page (design system swatches), to show the other theme's tokens. */
+  :root,
+  .light {
     --content-background: 90 19% 96%; /* #F6F8F4 panel */
     --background: 144 14% 87%; /* #D9E3DD sage paper shell */
     --foreground: 163 40% 10%; /* #10251F ink */
@@ -171,6 +173,7 @@
 
   /* Tokens that follow another one in every palette */
   :root,
+  .light,
   .dark {
     --primary: var(--foreground);
     --secondary: var(--muted);
@@ -185,7 +188,8 @@
   }
 
   /* New Year mode (see applyClasses in use-theme.ts), light: winter-morning blue & gold */
-  .new-year {
+  .new-year,
+  .new-year .light {
     --content-background: 220 50% 98%;
     --background: 221 40% 90%;
     --foreground: 228 42% 14%;
@@ -202,7 +206,8 @@
   }
 
   /* New Year mode, dark: midnight blue & gold */
-  .dark.new-year {
+  .dark.new-year,
+  .new-year .dark {
     --content-background: 226 36% 11%;
     --background: 228 42% 7%;
     --foreground: 40 40% 94%;

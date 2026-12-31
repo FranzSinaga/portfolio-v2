@@ -297,7 +297,7 @@
 .hero-wave {
   position: absolute;
   inset: 0;
-  background: radial-gradient(hsl(var(--signal)) 1.75px, transparent 2.25px) 0 0 / 22px 22px;
+  background: radial-gradient(hsl(var(--signal)) 1.75px, transparent 2.25px) center / 22px 22px;
   mask-image: radial-gradient(circle at var(--wave-x) var(--wave-y), transparent calc(var(--wave-r) - 160px), black calc(var(--wave-r) - 30px), transparent var(--wave-r));
 }
 

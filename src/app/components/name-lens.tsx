@@ -67,7 +67,7 @@ export const useLens = (ref: RefObject<HTMLElement | null>) => {
 export const NameLens = () => {
   let index = 0
   return (
-    <h1 aria-label={LINES.join(' ')} data-text={LINES.join('\n')} className='name-lens mt-2 text-[27vw] leading-[0.86] md:text-[clamp(3rem,9.5vw,8rem)]'>
+    <h1 aria-label={LINES.join(' ')} data-text={LINES.join('\n')} className='name-lens mt-2 text-[27vw] leading-[0.86] md:text-[clamp(4.25rem,7vw,6.5rem)]'>
       <span aria-hidden>
         {LINES.map((line, l) => (
           <Fragment key={line}>

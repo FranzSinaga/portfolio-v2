@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 // Sizes come from the base styles in globals.css (mobile, then md and up)
 const TYPE_SCALE = [
-  { name: 'Display', size: '48 to 128px, fluid', className: 'text-5xl md:text-7xl font-extrabold tracking-tight', sample: 'Franz' },
+  { name: 'Display', size: '68 to 104px, fluid', className: 'text-5xl md:text-7xl font-extrabold tracking-tight', sample: 'Franz' },
   { name: 'Heading 1', size: '36 / 60px', className: 'text-4xl md:text-6xl font-bold tracking-tight', sample: 'Selected work' },
   { name: 'Heading 2', size: '24 / 36px', className: 'text-2xl md:text-4xl font-bold tracking-tight', sample: 'Frontend Engineer' },
   { name: 'Heading 3', size: '20 / 24px', className: 'text-xl md:text-2xl font-bold tracking-tight', sample: 'Things I use all the time' },

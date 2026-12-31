@@ -93,7 +93,7 @@ export const Hero = () => {
     >
       <div
         aria-hidden
-        className='hero-grid pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.14)_1px,transparent_1px)] mask-[radial-gradient(var(--grid-r,520px)_circle_at_center,white,transparent)] bg-size-[22px_22px]'
+        className='hero-grid pointer-events-none absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.14)_1px,transparent_1px)] mask-[radial-gradient(var(--grid-r,520px)_circle_at_center,white,transparent)] bg-size-[22px_22px] bg-center'
       />
       <div aria-hidden className='hero-waves pointer-events-none absolute inset-0' />
       <div className='text-foreground relative flex flex-col'>
@@ -120,7 +120,7 @@ export const Hero = () => {
           </span>
         </p>
         <NameLens />
-        <p className='hero-subtitle mt-6 ml-1 max-w-md text-lg leading-snug md:text-xl'>
+        <p className='hero-subtitle mt-6 ml-1 max-w-98 text-lg leading-snug md:text-xl'>
           <span className='sr-only'>
             {ROLE} {PITCH}
           </span>

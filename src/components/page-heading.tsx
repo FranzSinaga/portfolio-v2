@@ -1,6 +1,7 @@
 'use client'
 import { useRef } from 'react'
 import { createTimeline, stagger } from 'animejs'
+import { IconArrowUpRight } from '@tabler/icons-react'
 
 import { SplitWords } from '@/components/split-words'
 import { useReveal } from '@/hooks'
@@ -36,3 +37,20 @@ export const PageHeading = ({ title, intro, action }: PageHeadingProps) => {
     </div>
   )
 }
+
+// Pill link for the heading's action, opens in a new tab
+export const HeadingLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target='_blank'
+    rel='noopener noreferrer'
+    className='group hover:border-signal hover:bg-accent flex h-10 w-max items-center gap-x-2 rounded-full border px-4 text-sm font-medium transition-colors'
+  >
+    {children}
+    <IconArrowUpRight
+      size={16}
+      aria-hidden
+      className='text-muted-foreground group-hover:text-signal-ink transition motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5'
+    />
+  </a>
+)

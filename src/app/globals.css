@@ -132,30 +132,17 @@
     --signal: 12 81% 65%; /* #EE7B5F coral fill */
     --signal-ink: 11 59% 40%; /* #A3402A terracotta as text on light */
 
-    --primary: 163 40% 10%;
-    --primary-foreground: 90 19% 96%;
-
-    --secondary: 130 15% 92%;
-    --secondary-foreground: 163 40% 10%;
+    --primary-foreground: var(--content-background);
 
     --muted: 130 15% 92%;
     --muted-foreground: 157 13% 36%; /* #4F675E */
 
     --accent: 130 15% 90%;
-    --accent-foreground: 163 40% 10%;
 
     --destructive: 4 70% 45%;
     --destructive-foreground: 90 19% 96%;
 
-    --card: 90 19% 96%;
-    --card-foreground: 163 40% 10%;
-
-    --popover: 90 19% 96%;
-    --popover-foreground: 163 40% 10%;
-
     --border: 147 12% 77%; /* #BCCBC3 hairline */
-    --input: 147 12% 77%;
-    --ring: 11 59% 40%;
 
     --radius: 10px;
   }
@@ -168,30 +155,32 @@
     --signal: 12 81% 65%;
     --signal-ink: 12 81% 65%;
 
-    --primary: 0 0% 93%;
-    --primary-foreground: 240 6% 6%;
-
-    --secondary: 240 4% 13%;
-    --secondary-foreground: 0 0% 93%;
+    --primary-foreground: var(--background);
 
     --muted: 240 4% 13%; /* #202023 */
     --muted-foreground: 240 3% 62%; /* #9B9BA1 */
 
     --accent: 240 4% 15%;
-    --accent-foreground: 0 0% 93%;
 
     --destructive: 4 70% 60%;
     --destructive-foreground: 240 6% 6%;
 
-    --card: 240 4% 9%;
-    --card-foreground: 0 0% 93%;
-
-    --popover: 240 4% 9%;
-    --popover-foreground: 0 0% 93%;
-
     --border: 240 5% 17%; /* #2A2A2E hairline */
-    --input: 240 5% 17%;
-    --ring: 12 81% 65%;
+  }
+
+  /* Tokens that follow another one in every palette */
+  :root,
+  .dark {
+    --primary: var(--foreground);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --card: var(--content-background);
+    --card-foreground: var(--foreground);
+    --popover: var(--content-background);
+    --popover-foreground: var(--foreground);
+    --input: var(--border);
+    --ring: var(--signal-ink);
   }
 }
 

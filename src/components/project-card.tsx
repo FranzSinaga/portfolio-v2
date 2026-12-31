@@ -35,7 +35,7 @@ export const ProjectCard = ({ data, eager }: ProjectCardProps) => {
       <MagicCard className='bg-card text-card-foreground dark:bg-card dark:text-card-foreground rounded-2xl border p-3' gradientColor='hsl(12 81% 65% / 0.13)' gradientSize={260}>
         <div className='space-y-2'>
           <div className='bg-muted relative mb-3 aspect-7/3 overflow-hidden rounded-xl border'>
-            <ProjectImage data={data} eager={eager} sizes='(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' />
+            <ProjectImage data={data} eager={eager} sizes='(min-width: 768px) 50vw, 100vw' />
           </div>
           <h4 className='px-1 font-bold'>
             <SplitWords text={data.title} />

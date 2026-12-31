@@ -23,9 +23,9 @@ const ProjectsPage = () => {
           </HeadingLink>
         }
       />
-      <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'>
+      <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2'>
         {PROJECTS_LIST.map((e, idx) => (
-          <ProjectCard key={e.title} data={e} eager={idx < 3} />
+          <ProjectCard key={e.title} data={e} eager={idx < 4} />
         ))}
       </div>
     </div>
